@@ -1,0 +1,3496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatórios Técnico-Gerenciais</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style id="style-fisiologia">
+#tab-content-fisiologia :root {
+        --bg: #f4f6f8;
+        --paper: #ffffff;
+        --ink: #1f2937;
+        --muted: #5b6777;
+        --line: #d5dbe3;
+        --line-strong: #a9b3bf;
+        --header: #0f172a;
+        --navy-soft: #eaf0f7;
+        --blue-soft: #edf4fb;
+        --box: #f8fafc;
+        --green-dark: #1f5d3a;
+        --green: #4d7c0f;
+        --amber: #b7791f;
+        --orange: #c76b2a;
+        --red: #a94442;
+        --gold: #b38a2f;
+        --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      }#tab-content-fisiologia * {
+        box-sizing: border-box;
+      }#tab-content-fisiologia body {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 40px 48px 64px;
+        position: relative;
+        font-family: 'Inter', 'Segoe UI', 'Arial', 'Helvetica', sans-serif;
+        line-height: 1.6;
+        color: var(--ink);
+        background: linear-gradient(180deg, #eef2f6 0%, #f7f9fb 140px, #f4f6f8 100%);
+      }#tab-content-fisiologia h1, #tab-content-fisiologia h2, #tab-content-fisiologia h3, #tab-content-fisiologia h4 {
+        color: var(--header);
+        font-family: 'Inter', 'Segoe UI', 'Arial', 'Helvetica', sans-serif;
+        margin-top: 1.4em;
+        margin-bottom: 0.55em;
+        line-height: 1.25;
+      }#tab-content-fisiologia h1 {
+        font-size: 30px;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 3px solid var(--header);
+        padding-bottom: 14px;
+        margin-top: 0.2em;
+      }#tab-content-fisiologia h2 {
+        font-size: 21px;
+        border-bottom: 1px solid var(--line-strong);
+        padding-bottom: 8px;
+        margin-top: 2em;
+      }#tab-content-fisiologia h3 {
+        font-size: 17px;
+      }#tab-content-fisiologia p {
+        text-align: justify;
+        margin-bottom: 1em;
+        color: var(--ink);
+      }#tab-content-fisiologia ul, #tab-content-fisiologia ol {
+        margin-bottom: 1em;
+        padding-left: 1.5em;
+      }#tab-content-fisiologia li {
+        margin-bottom: 0.55em;
+        text-align: justify;
+      }#tab-content-fisiologia table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 2em;
+        font-size: 12px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        border-radius: 12px;
+        overflow: hidden;
+      }#tab-content-fisiologia th, #tab-content-fisiologia td {
+        border-bottom: 1px solid var(--line);
+        padding: 9px 10px;
+        text-align: center;
+        vertical-align: middle;
+      }#tab-content-fisiologia th {
+        background-color: #e8edf3;
+        color: var(--header);
+        font-weight: 700;
+      }#tab-content-fisiologia td.text-left, #tab-content-fisiologia th.text-left {
+        text-align: left;
+      }#tab-content-fisiologia tbody tr:nth-child(even) {
+        background-color: #fafbfd;
+      }#tab-content-fisiologia tbody tr:hover {
+        background-color: #f5f8fb;
+      }#tab-content-fisiologia tr.highlight {
+        background: linear-gradient(90deg, #e8f1f8 0%, #f3f8fc 100%);
+        font-weight: 700;
+      }#tab-content-fisiologia .box-aviso, #tab-content-fisiologia .box-destaque {
+        border: 1px solid var(--line);
+        padding: 18px 20px;
+        margin: 1.5em 0;
+        background: var(--paper);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+      }#tab-content-fisiologia .box-aviso {
+        border-left: 6px solid var(--header);
+        background: linear-gradient(180deg, #f9fbfd 0%, #ffffff 100%);
+      }#tab-content-fisiologia .box-destaque {
+        background: linear-gradient(180deg, #fbfcfe 0%, #ffffff 100%);
+      }#tab-content-fisiologia .box-aviso strong {
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }#tab-content-fisiologia .formula {
+        font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+        text-align: center;
+        font-weight: 700;
+        margin: 1.2em 0;
+        padding: 14px 16px;
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        background: #f8fafc;
+        color: var(--header);
+      }#tab-content-fisiologia .badge {
+        display: inline-block;
+        border: 1px solid var(--line-strong);
+        padding: 3px 8px;
+        font-size: 10px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-right: 4px;
+        border-radius: 999px;
+        background: #f8fafc;
+        color: var(--muted);
+        letter-spacing: 0.03em;
+      }#tab-content-fisiologia .seal {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: 6px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border: 1px solid transparent;
+        vertical-align: middle;
+        white-space: nowrap;
+      }#tab-content-fisiologia .seal-top3 {
+        background: #eef6f0;
+        color: var(--green-dark);
+        border-color: #b8d4c1;
+      }#tab-content-fisiologia .seal-top10 {
+        background: #f6f2e8;
+        color: var(--gold);
+        border-color: #dfd0a9;
+      }#tab-content-fisiologia .seal-shortlist {
+        background: var(--blue-soft);
+        color: #315b8a;
+        border-color: #c6d8ee;
+      }#tab-content-fisiologia .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 1.2em 0 1.8em;
+      }#tab-content-fisiologia .summary-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 18px 16px;
+        box-shadow: var(--shadow);
+      }#tab-content-fisiologia .summary-card h3 {
+        margin-top: 0.2em;
+        margin-bottom: 0.45em;
+        font-size: 16px;
+      }#tab-content-fisiologia .card-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #516171;
+        margin-bottom: 6px;
+      }#tab-content-fisiologia .cover-date {
+        text-align: center;
+        margin-top: 2em;
+        font-weight: 700;
+        color: var(--muted);
+      }#tab-content-fisiologia hr {
+        border: none;
+        border-top: 1px solid var(--line-strong);
+        margin: 2.2em 0;
+      }#tab-content-fisiologia .ranking-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }#tab-content-fisiologia .ranking-table th:last-child, #tab-content-fisiologia .ranking-table td:last-child {
+        font-weight: 800;
+        border-left: 2px solid var(--line-strong);
+      }#tab-content-fisiologia .ranking-table tbody tr:nth-child(-n + 3) td:last-child {
+        background: var(--green-dark);
+        color: #ffffff;
+      }#tab-content-fisiologia .ranking-table tbody tr:nth-child(n + 4):nth-child(-n + 10) td:last-child {
+        background: #e9f4ea;
+        color: var(--green-dark);
+      }#tab-content-fisiologia .ranking-table tbody tr:nth-child(n + 11):nth-child(-n + 20) td:last-child {
+        background: #fcf4e8;
+        color: var(--amber);
+      }#tab-content-fisiologia .ranking-table tbody tr:nth-child(n + 21):nth-child(-n + 27) td:last-child {
+        background: #fdf1e7;
+        color: var(--orange);
+      }#tab-content-fisiologia .ranking-table tbody tr:nth-child(n + 28) td:last-child {
+        background: #f7e9e8;
+        color: var(--red);
+      }#tab-content-fisiologia .ranking-table tbody tr:nth-child(-n + 10) td.text-left {
+        font-weight: 700;
+      }#tab-content-fisiologia .section-intro {
+        color: var(--muted);
+      }
+
+      @media print {#tab-content-fisiologia body {
+          max-width: none;
+          padding: 12mm 10mm 16mm;
+          background: #ffffff;
+          color: #000000;
+        }#tab-content-fisiologia table, #tab-content-fisiologia .box-aviso, #tab-content-fisiologia .box-destaque, #tab-content-fisiologia .summary-card {
+          box-shadow: none;
+        }#tab-content-fisiologia .ranking-table thead th {
+          position: static;
+        }#tab-content-fisiologia h2, #tab-content-fisiologia h3, #tab-content-fisiologia .box-aviso, #tab-content-fisiologia .box-destaque, #tab-content-fisiologia table {
+          page-break-inside: avoid;
+        }#tab-content-fisiologia .summary-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 900px) {#tab-content-fisiologia body {
+          padding: 24px 18px 40px;
+        }#tab-content-fisiologia .summary-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    
+</style><style id="style-fruticultura">
+#tab-content-fruticultura body {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 32px 80px;
+        position: relative;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222222;
+        line-height: 1.6;
+        background-color: #ffffff;
+      }#tab-content-fruticultura h1, #tab-content-fruticultura h2, #tab-content-fruticultura h3, #tab-content-fruticultura h4, #tab-content-fruticultura h5 {
+        color: #003366;
+        font-family: Arial, Helvetica, sans-serif;
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+      }#tab-content-fruticultura h1 {
+        font-size: 2.2em;
+        border-bottom: 2px solid #003366;
+        padding-bottom: 10px;
+        text-align: center;
+        margin-bottom: 0.2em;
+      }#tab-content-fruticultura .subtitle {
+        text-align: center;
+        font-size: 1.2em;
+        color: #555555;
+        margin-bottom: 2em;
+      }#tab-content-fruticultura .date-ref {
+        text-align: center;
+        font-size: 0.9em;
+        font-weight: bold;
+        margin-bottom: 3em;
+        color: #333;
+      }#tab-content-fruticultura hr {
+        border: none;
+        border-top: 1px solid #dddddd;
+        margin: 2em 0;
+      }#tab-content-fruticultura .summary-card {
+        border: 1px solid #d0d7de;
+        border-left: 5px solid #003366;
+        padding: 15px 20px;
+        margin-bottom: 15px;
+        background-color: #f8fafd;
+      }#tab-content-fruticultura .summary-card h4 {
+        margin-top: 0;
+        font-size: 1.1em;
+        color: #003366;
+      }#tab-content-fruticultura .summary-card p {
+        margin-bottom: 0;
+        font-size: 0.95em;
+      }#tab-content-fruticultura .managerial-box {
+        border: 1px solid #c3e6cb;
+        border-left: 5px solid #28a745;
+        padding: 15px 20px;
+        margin: 20px 0;
+        background-color: #f2fdf4;
+      }#tab-content-fruticultura .managerial-box h4 {
+        margin-top: 0;
+        color: #1e7e34;
+      }#tab-content-fruticultura table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 0.85em;
+      }#tab-content-fruticultura th, #tab-content-fruticultura td {
+        border: 1px solid #dddddd;
+        padding: 8px 10px;
+        text-align: center;
+        vertical-align: middle;
+      }#tab-content-fruticultura th {
+        background-color: #003366;
+        color: #ffffff;
+        font-weight: bold;
+      }#tab-content-fruticultura .text-left {
+        text-align: left;
+      }#tab-content-fruticultura .formula-box {
+        background-color: #f0f0f0;
+        border: 1px solid #cccccc;
+        padding: 15px;
+        text-align: center;
+        font-family: monospace;
+        font-size: 1.1em;
+        font-weight: bold;
+        margin: 15px 0;
+      }#tab-content-fruticultura .badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border: 1px solid #cccccc;
+        font-size: 0.75em;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-right: 5px;
+        margin-bottom: 5px;
+        background-color: #ffffff;
+        color: #333333;
+      }#tab-content-fruticultura .badge-top3 {
+        border-color: #daa520;
+        color: #daa520;
+      }#tab-content-fruticultura .badge-top10 {
+        border-color: #003366;
+        color: #003366;
+      }#tab-content-fruticultura .badge-shortlist-main {
+        border-color: #228b22;
+        color: #228b22;
+      }#tab-content-fruticultura .badge-shortlist-amp {
+        border-color: #006400;
+        color: #006400;
+      }#tab-content-fruticultura .badge-jovem {
+        border-color: #17a2b8;
+        color: #17a2b8;
+      }#tab-content-fruticultura .badge-senior {
+        border-color: #6c757d;
+        color: #6c757d;
+      }#tab-content-fruticultura .nf-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        font-weight: bold;
+        color: #ffffff;
+        min-width: 45px;
+        text-align: center;
+      }#tab-content-fruticultura .nf-dark-green {
+        background-color: #006400;
+      }#tab-content-fruticultura .nf-green {
+        background-color: #228b22;
+      }#tab-content-fruticultura .nf-amber {
+        background-color: #b8860b;
+        color: #ffffff;
+      }#tab-content-fruticultura .nf-orange {
+        background-color: #ff8c00;
+        color: #ffffff;
+      }#tab-content-fruticultura .nf-red {
+        background-color: #b22222;
+      }#tab-content-fruticultura .profile-card {
+        border: 1px solid #e1e4e8;
+        padding: 15px;
+        margin-bottom: 20px;
+      }#tab-content-fruticultura .profile-card h3 {
+        margin-top: 0;
+        font-size: 1.2em;
+        border-bottom: 1px solid #eeeeee;
+        padding-bottom: 5px;
+      }#tab-content-fruticultura .profile-compact {
+        border: 1px solid #eeeeee;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        background-color: #fafafa;
+      }#tab-content-fruticultura .profile-compact h4 {
+        margin-top: 0;
+        margin-bottom: 5px;
+        font-size: 1em;
+      }#tab-content-fruticultura .profile-compact p {
+        margin: 0;
+        font-size: 0.9em;
+      }#tab-content-fruticultura .legend-box {
+        border: 1px dashed #aaaaaa;
+        padding: 10px;
+        margin: 15px 0;
+        font-size: 0.85em;
+        background-color: #fcfcfc;
+      }#tab-content-fruticultura .strong {
+        font-weight: bold;
+      }#tab-content-fruticultura ul, #tab-content-fruticultura ol {
+        margin-bottom: 1em;
+      }#tab-content-fruticultura li {
+        margin-bottom: 0.3em;
+      }
+    
+</style><style id="style-perenes">
+#tab-content-perenes /* Estilos base para simular documento Word corporativo */
+      body {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 32px 80px;
+        position: relative;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #333333;
+        line-height: 1.6;
+        background-color: #ffffff;
+      }#tab-content-perenes h1, #tab-content-perenes h2, #tab-content-perenes h3, #tab-content-perenes h4 {
+        color: #1a365d;
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        font-weight: bold;
+      }#tab-content-perenes h1 {
+        font-size: 24pt;
+        border-bottom: 2px solid #1a365d;
+        padding-bottom: 10px;
+      }#tab-content-perenes h2 {
+        font-size: 18pt;
+        border-bottom: 1px solid #dddddd;
+        padding-bottom: 5px;
+      }#tab-content-perenes h3 {
+        font-size: 14pt;
+      }#tab-content-perenes p {
+        text-align: justify;
+        margin-bottom: 1em;
+      }#tab-content-perenes /* Estrutura de Capa */
+      .cover-page {
+        text-align: center;
+        margin-top: 150px;
+        margin-bottom: 150px;
+        page-break-after: always;
+      }#tab-content-perenes .cover-title {
+        font-size: 28pt;
+        color: #1a365d;
+        font-weight: bold;
+        margin-bottom: 20px;
+        border: none;
+      }#tab-content-perenes .cover-subtitle {
+        font-size: 16pt;
+        color: #555555;
+        margin-bottom: 50px;
+      }#tab-content-perenes .cover-footer {
+        margin-top: 100px;
+        font-size: 12pt;
+        color: #777777;
+      }#tab-content-perenes /* Quebra de página para impressão/PDF */
+      .page-break {
+        page-break-before: always;
+      }#tab-content-perenes /* Cards executivos (Estilo Documento/Caixa de Texto) */
+      .card-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 20px;
+      }#tab-content-perenes .card {
+        flex: 1 1 calc(45% - 15px);
+        border: 1px solid #cccccc;
+        background-color: #fcfcfc;
+        padding: 15px 20px;
+        page-break-inside: avoid;
+      }#tab-content-perenes .card-title {
+        font-weight: bold;
+        color: #1a365d;
+        margin-bottom: 10px;
+        font-size: 11pt;
+        border-bottom: 1px solid #eeeeee;
+        padding-bottom: 5px;
+        display: block;
+      }#tab-content-perenes .card-content {
+        font-size: 10pt;
+        color: #444444;
+      }#tab-content-perenes /* Tabelas Corporativas */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1em;
+        margin-bottom: 2em;
+        font-size: 9pt;
+        page-break-inside: auto;
+      }#tab-content-perenes tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }#tab-content-perenes th {
+        background-color: #1a365d;
+        color: #ffffff;
+        font-weight: bold;
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #1a365d;
+        position: sticky;
+        top: 0;
+      }#tab-content-perenes td {
+        border: 1px solid #cccccc;
+        padding: 8px;
+        text-align: center;
+        vertical-align: middle;
+      }#tab-content-perenes td.text-left {
+        text-align: left;
+      }#tab-content-perenes /* Semáforo Executivo - Cores de Fundo para Notas */
+      .nf-verde-escuro {
+        background-color: #1b5e20;
+        color: #ffffff;
+        font-weight: bold;
+      }#tab-content-perenes /* 8, #tab-content-perenes 5 a 10 */
+      .nf-verde {
+        background-color: #2e7d32;
+        color: #ffffff;
+        font-weight: bold;
+      }#tab-content-perenes /* 7, #tab-content-perenes 0 a 8, #tab-content-perenes 49 */
+      .nf-ambar {
+        background-color: #f57f17;
+        color: #ffffff;
+        font-weight: bold;
+      }#tab-content-perenes /* 5, #tab-content-perenes 5 a 6, #tab-content-perenes 99 */
+      .nf-laranja {
+        background-color: #e65100;
+        color: #ffffff;
+        font-weight: bold;
+      }#tab-content-perenes /* 4, #tab-content-perenes 0 a 5, #tab-content-perenes 49 */
+      .nf-vermelho {
+        background-color: #b71c1c;
+        color: #ffffff;
+        font-weight: bold;
+      }#tab-content-perenes /* < 4, #tab-content-perenes 0 */
+
+      /* Badges / Selos (Estilo Documento) */
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        font-size: 8pt;
+        font-weight: bold;
+        border: 1px solid currentColor;
+        margin-right: 5px;
+        margin-bottom: 5px;
+      }#tab-content-perenes .badge-top1 {
+        color: #1a365d;
+        border-color: #1a365d;
+        background-color: #e8eaf6;
+      }#tab-content-perenes .badge-shortlist {
+        color: #2e7d32;
+        border-color: #2e7d32;
+        background-color: #e8f5e9;
+      }#tab-content-perenes .badge-ampliado {
+        color: #e65100;
+        border-color: #e65100;
+        background-color: #fff3e0;
+      }#tab-content-perenes /* Lista e links */
+      ul, #tab-content-perenes ol {
+        margin-bottom: 1em;
+        padding-left: 20px;
+      }#tab-content-perenes li {
+        margin-bottom: 0.5em;
+        text-align: justify;
+      }#tab-content-perenes a {
+        color: #1a365d;
+        text-decoration: underline;
+      }#tab-content-perenes /* Classes utilitárias */
+      .compact-profile {
+        font-size: 10pt;
+        padding: 10px;
+        border: 1px solid #eeeeee;
+        background-color: #fbfbfb;
+        margin-bottom: 15px;
+      }#tab-content-perenes .legend-box {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 5px;
+        vertical-align: middle;
+        border: 1px solid #333;
+      }
+    
+</style><style id="style-prod_vegetal">
+#tab-content-prod_vegetal body {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 80px;
+    position: relative;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333333;
+    line-height: 1.5;
+  }#tab-content-prod_vegetal h1, #tab-content-prod_vegetal h2, #tab-content-prod_vegetal h3, #tab-content-prod_vegetal h4 {
+    color: #1a3a5c;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }#tab-content-prod_vegetal h1 {
+    font-size: 24px;
+    text-align: center;
+    border-bottom: 2px solid #c9a961;
+    padding-bottom: 10px;
+    margin-bottom: 0;
+  }#tab-content-prod_vegetal .subtitle {
+    text-align: center;
+    font-size: 16px;
+    color: #2d8659;
+    margin-top: 10px;
+    margin-bottom: 40px;
+    font-weight: bold;
+  }#tab-content-prod_vegetal .cover-meta {
+    text-align: center;
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 40px;
+  }#tab-content-prod_vegetal p {
+    text-align: justify;
+    margin-bottom: 1em;
+  }#tab-content-prod_vegetal .exec-summary-grid {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }#tab-content-prod_vegetal .exec-summary-row {
+    display: table-row;
+  }#tab-content-prod_vegetal .exec-card {
+    display: table-cell;
+    width: 50%;
+    border: 1px solid #cccccc;
+    padding: 16px;
+    vertical-align: top;
+  }#tab-content-prod_vegetal .exec-card h4 {
+    margin-top: 0;
+    color: #1a3a5c;
+    font-size: 14px;
+  }#tab-content-prod_vegetal .exec-card p {
+    margin: 0;
+    font-size: 13px;
+    text-align: left;
+  }#tab-content-prod_vegetal .highlight-gold { color: #c9a961; font-weight: bold; }#tab-content-prod_vegetal .highlight-green { color: #2d8659; font-weight: bold; }#tab-content-prod_vegetal table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    font-size: 11px;
+  }#tab-content-prod_vegetal th, #tab-content-prod_vegetal td {
+    border: 1px solid #dddddd;
+    padding: 6px;
+    text-align: center;
+    vertical-align: middle;
+  }#tab-content-prod_vegetal th {
+    background-color: #1a3a5c;
+    color: #ffffff;
+    font-weight: bold;
+  }#tab-content-prod_vegetal .text-left { text-align: left; }#tab-content-prod_vegetal .weight-bar-container {
+    width: 100%;
+    background-color: #eeeeee;
+    height: 12px;
+    margin-top: 4px;
+  }#tab-content-prod_vegetal .weight-bar {
+    height: 100%;
+  }#tab-content-prod_vegetal .semaforo-vd-escuro { background-color: #0d6e3a; color: #ffffff; font-weight: bold; padding: 2px 4px; }#tab-content-prod_vegetal .semaforo-vd { background-color: #28a745; color: #ffffff; font-weight: bold; padding: 2px 4px; }#tab-content-prod_vegetal .semaforo-am { background-color: #f0ad4e; color: #000000; font-weight: bold; padding: 2px 4px; }#tab-content-prod_vegetal .semaforo-lr { background-color: #fd7e14; color: #ffffff; font-weight: bold; padding: 2px 4px; }#tab-content-prod_vegetal .semaforo-vm { background-color: #dc3545; color: #ffffff; font-weight: bold; padding: 2px 4px; }#tab-content-prod_vegetal .badge-top3 { font-weight: bold; color: #c9a961; }#tab-content-prod_vegetal .badge-top10 { font-weight: bold; color: #2d8659; }#tab-content-prod_vegetal .profile-box {
+    border: 1px solid #dddddd;
+    padding: 12px;
+    margin-bottom: 16px;
+  }#tab-content-prod_vegetal .profile-box h4 {
+    margin-top: 0;
+    font-size: 14px;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 6px;
+  }#tab-content-prod_vegetal .compact-list li {
+    margin-bottom: 12px;
+    font-size: 12px;
+    text-align: justify;
+  }#tab-content-prod_vegetal .compact-list strong {
+    color: #1a3a5c;
+  }#tab-content-prod_vegetal a {
+    color: #1a3a5c;
+    text-decoration: underline;
+  }
+
+</style>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --shell-bg: #ddeaf7;
+      --tab-bg: #c8ddf0;
+      --tab-border: #a8c4de;
+      --tab-active: #1a3a5c;
+      --tab-inactive: #3a6080;
+      --tab-hover: #0f2a45;
+      --accent: #1a6eb5;
+      --accent2: #0d4f8c;
+      --header-height: 120px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--shell-bg);
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    /* ── Header ── */
+    .app-header {
+      background: linear-gradient(135deg, #c8ddf0 0%, #ddeaf7 100%);
+      border-bottom: 1px solid var(--tab-border);
+      padding: 28px 48px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.4);
+    }
+
+    .app-header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #0f2a45;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-header h1::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent2) 100%);
+      border-radius: 3px;
+    }
+
+    .app-header .subtitle {
+      font-size: 12px;
+      color: var(--tab-inactive);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      margin-left: 18px;
+      font-family: 'Source Serif 4', serif;
+    }
+
+    /* ── Tabs ── */
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      align-items: flex-end;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      padding: 10px 24px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--tab-inactive);
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+      border: 1px solid transparent;
+      border-bottom: none;
+      position: relative;
+      bottom: -1px;
+      letter-spacing: 0.01em;
+    }
+
+    .tab-btn:hover {
+      color: var(--tab-hover);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .tab-btn.active {
+      color: var(--tab-active);
+      background: #f4f6f8;
+      border-color: var(--tab-border);
+      border-bottom-color: #f4f6f8;
+      font-weight: 500;
+      color: #0f2a45;
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* ── Content area ── */
+    .tab-content-area {
+      min-height: calc(100vh - var(--header-height));
+      background: #f4f6f8;
+    }
+
+    .tab-panel {
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Override body styles from embedded reports so they flow correctly */
+    .tab-panel body { all: unset; }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #ddeaf7; }
+    ::-webkit-scrollbar-thumb { background: #a8c4de; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7aaac8; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Relatórios Técnico-Gerenciais</h1>
+    <p class="subtitle">Avaliação de Candidatos · Embrapa</p>
+    <nav class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('fisiologia')" id="btn-fisiologia">Fisiologia Vegetal</button><button class="tab-btn " onclick="switchTab('fruticultura')" id="btn-fruticultura">Fruticultura</button><button class="tab-btn " onclick="switchTab('perenes')" id="btn-perenes">Perenes</button><button class="tab-btn " onclick="switchTab('prod_vegetal')" id="btn-prod_vegetal">Prod. Vegetal</button>
+    </nav>
+  </header>
+
+  <main class="tab-content-area">
+    <div class="tab-panel" id="tab-content-fisiologia" style="display:block">
+
+    
+    <h1>Relatório Técnico-Gerencial de Avaliação Preliminar de Candidatos</h1>
+    <h2 style="text-align: center; border: none; font-size: 16px">
+      Ranking parcial consolidado de 30 entre 45 currículos previstos
+    </h2>
+
+    <div class="box-aviso">
+      <p>
+        <strong>Aviso Metodológico:</strong> Documento preliminar. A classificação apresentada considera apenas os 30
+        currículos com extração consolidada nesta etapa. O ranking final deverá ser revisado após incorporação dos 15
+        perfis remanescentes.
+      </p>
+    </div>
+
+    <p class="cover-date">Data: 04/05/2026</p>
+
+    <hr>
+
+    
+    <h2>Sumário Executivo</h2>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="card-kicker">Status da base</div>
+        <h3>Ranking parcial consolidado</h3>
+        <p>O documento atual considera 30 dos 45 currículos previstos. Assim, as posições apresentadas devem ser lidas como classificação preliminar, sujeita a revisão após a incorporação dos 15 perfis remanescentes.</p>
+      </div>
+      <div class="summary-card">
+        <div class="card-kicker">Melhores aderências</div>
+        <h3>Perfis com aderência imediata</h3>
+        <p>Verónica Lorena Dovis, Thaísa Tessutti Pinheiro e Daniel Amorim Vieira concentram a combinação mais forte entre citricultura, base científica, experiência aplicada e aderência geral ao escopo da posição.</p>
+      </div>
+      <div class="summary-card">
+        <div class="card-kicker">Principais riscos</div>
+        <h3>Lacunas críticas observadas</h3>
+        <p>Os riscos mais recorrentes entre os candidatos são ausência de experiência direta em citricultura, distância geográfica do eixo de interesse e menor interface com iniciativa privada ou transferência de tecnologia.</p>
+      </div>
+      <div class="summary-card">
+        <div class="card-kicker">Decisão gerencial</div>
+        <h3>Shortlist recomendada</h3>
+        <p>O shortlist principal reúne seis nomes para priorização, com um shortlist ampliado de quatro candidatos para cenários em que se admita curva de aprendizado em citricultura.</p>
+      </div>
+    </div>
+    <p>
+      Este relatório apresenta a avaliação preliminar e o ranqueamento parcial de candidatos baseada na análise técnica
+      de seus currículos. O objetivo é fornecer uma visão gerencial objetiva das qualificações e aderência dos
+      profissionais aos requisitos da vaga.
+    </p>
+    <p>
+      Destaca-se que os perfis com maior aderência imediata, formando o shortlist principal, são
+      <strong>Verónica Lorena Dovis</strong>, <strong>Thaísa Tessutti Pinheiro</strong> e
+      <strong>Daniel Amorim Vieira</strong>. Estes candidatos combinam forte formação científica com atuação aplicada à
+      citricultura e outras culturas relevantes.
+    </p>
+    <p>
+      Adicionalmente, identifica-se um segundo bloco forte com alto potencial técnico e excelente base acadêmica (ex:
+      Pedro Alexandre Sodrzeieski, Priscilla Falquetto Gomes e outros), mas que apresentam menor aderência direta em
+      citricultura, demandando uma potencial curva de aprendizado na cultura específica.
+    </p>
+
+    
+    <h2>Objetivo e Escopo</h2>
+    <p>
+      O presente relatório consolida a análise técnico-gerencial preliminar de 30 candidatos, avaliados com base em seis
+      critérios técnicos ponderados. Fica explícito que o universo total esperado de avaliação é de 45 currículos, e que
+      este documento não deve ser interpretado como o ranking definitivo do universo completo, servindo no momento como
+      uma pré-shortlist.
+    </p>
+
+    
+    <h2>Metodologia de Avaliação</h2>
+    <p>
+      A avaliação foi estruturada utilizando uma escala de notas de 0 a 10 para cada critério técnico, extraídas da
+      consolidação preliminar descrita no histórico desta análise. Para fins de classificação qualitativa, foram
+      estabelecidas as seguintes faixas de aderência:
+    </p>
+    <ul>
+      <li><strong>Alta:</strong> 7,0 a 10</li>
+      <li><strong>Média:</strong> 4,0 a 6,9</li>
+      <li><strong>Baixa:</strong> 0 a 3,9</li>
+    </ul>
+    <p>A nota final (NF) de cada candidato foi calculada a partir da seguinte fórmula ponderada:</p>
+    <div class="formula">
+      NF = 0,20×Citricultura + 0,20×Outras Perenes + 0,25×Proximidade + 0,15×Formação/Produção +
+      0,15×Multidisciplinaridade + 0,05×Graduação pós-2015
+    </div>
+
+    
+    <h2>Critérios e Pesos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="text-left">Critério Técnico Avaliado</th>
+          <th>Peso Aplicado (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="text-left">1. Experiência em Citricultura (CIT)</td>
+          <td>20%</td>
+        </tr>
+        <tr>
+          <td class="text-left">2. Experiência em outras Frutíferas/Perenes (PER)</td>
+          <td>20%</td>
+        </tr>
+        <tr>
+          <td class="text-left">3. Proximidade com São Paulo ou estados vizinhos (PROX)</td>
+          <td>25%</td>
+        </tr>
+        <tr>
+          <td class="text-left">4. Formação e produção científica em Fitotecnia, Fisiologia ou Melhoramento (FORM)</td>
+          <td>15%</td>
+        </tr>
+        <tr>
+          <td class="text-left">
+            5. Experiência multidisciplinar, iniciativa privada, internacional e transferência de tecnologia (MULTI)
+          </td>
+          <td>15%</td>
+        </tr>
+        <tr>
+          <td class="text-left">6. Graduação concluída após 2015 (GRAD)</td>
+          <td>5%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+    <h2>Ranking Técnico Preliminar (30/45)</h2>
+    <p>
+      <em>Legenda: CIT (Citricultura), PER (Outras Perenes), PROX (Proximidade SP), FORM (Formação), MULTI
+        (Multidisciplinaridade), GRAD (Graduação pós-2015).</em>
+    </p>
+    <table class="ranking-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th class="text-left">Candidato</th>
+          <th>CIT</th>
+          <th>PER</th>
+          <th>PROX</th>
+          <th>FORM</th>
+          <th>MULTI</th>
+          <th>GRAD</th>
+          <th>Nota Final</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>1</td>
+          <td class="text-left">Verónica Lorena Dovis <span class="seal seal-top3">Top 3</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>10,0</td>
+          <td>8,0</td>
+          <td>10,0</td>
+          <td>10,0</td>
+          <td>10,0</td>
+          <td>0,0</td>
+          <td>9,10</td>
+        </tr>
+        <tr class="highlight">
+          <td>2</td>
+          <td class="text-left">Thaísa Tessutti Pinheiro <span class="seal seal-top3">Top 3</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>10,0</td>
+          <td>8,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>8,0</td>
+          <td>0,0</td>
+          <td>8,65</td>
+        </tr>
+        <tr class="highlight">
+          <td>3</td>
+          <td class="text-left">Daniel Amorim Vieira <span class="seal seal-top3">Top 3</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>7,0</td>
+          <td>9,0</td>
+          <td>6,0</td>
+          <td>9,5</td>
+          <td>8,5</td>
+          <td>0,0</td>
+          <td>7,40</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="text-left">Pedro Alexandre Sodrzeieski <span class="seal seal-top10">Top 10</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>0,0</td>
+          <td>9,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>8,0</td>
+          <td>10,0</td>
+          <td>7,35</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="text-left">Priscilla Falquetto Gomes <span class="seal seal-top10">Top 10</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>0,0</td>
+          <td>7,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>6,0</td>
+          <td>10,0</td>
+          <td>6,65</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="text-left">Carolina Ovile Mimi <span class="seal seal-top10">Top 10</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>0,0</td>
+          <td>9,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>3,0</td>
+          <td>10,0</td>
+          <td>6,60</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="text-left">Rafael Leonardo de Almeida <span class="seal seal-top10">Top 10</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>2,0</td>
+          <td>4,0</td>
+          <td>10,0</td>
+          <td>10,0</td>
+          <td>5,0</td>
+          <td>10,0</td>
+          <td>6,45</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="text-left">Caroline de Oliveira Timóteo <span class="seal seal-top10">Top 10</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>0,0</td>
+          <td>9,0</td>
+          <td>8,0</td>
+          <td>9,0</td>
+          <td>5,0</td>
+          <td>10,0</td>
+          <td>6,40</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="text-left">Maísa de Siqueira Pinto <span class="seal seal-top10">Top 10</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>0,0</td>
+          <td>8,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>6,0</td>
+          <td>0,0</td>
+          <td>6,35</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td class="text-left">Iasminy Silva Santos <span class="seal seal-top10">Top 10</span><span class="seal seal-shortlist">Shortlist</span></td>
+          <td>0,0</td>
+          <td>9,0</td>
+          <td>8,0</td>
+          <td>9,0</td>
+          <td>8,0</td>
+          <td>0,0</td>
+          <td>6,35</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td class="text-left">Lubia da Silva Teixeira</td>
+          <td>0,0</td>
+          <td>6,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>4,0</td>
+          <td>10,0</td>
+          <td>6,15</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td class="text-left">Daniel Gomes Coelho</td>
+          <td>0,0</td>
+          <td>3,0</td>
+          <td>8,0</td>
+          <td>9,5</td>
+          <td>10,0</td>
+          <td>10,0</td>
+          <td>6,03</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td class="text-left">Marcio Shigueaki Mito</td>
+          <td>1,0</td>
+          <td>3,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>7,0</td>
+          <td>0,0</td>
+          <td>5,70</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td class="text-left">Marcelle Ferreira Silva</td>
+          <td>0,0</td>
+          <td>2,0</td>
+          <td>9,0</td>
+          <td>10,0</td>
+          <td>7,0</td>
+          <td>10,0</td>
+          <td>5,70</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td class="text-left">Rafaela da Silva Arruda</td>
+          <td>0,0</td>
+          <td>4,0</td>
+          <td>9,0</td>
+          <td>10,0</td>
+          <td>4,0</td>
+          <td>10,0</td>
+          <td>5,65</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td class="text-left">Bruno Guilherme Gonçalves</td>
+          <td>0,0</td>
+          <td>4,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>3,0</td>
+          <td>10,0</td>
+          <td>5,60</td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td class="text-left">Isadora Rodrigues Medina Santana</td>
+          <td>0,0</td>
+          <td>3,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>4,0</td>
+          <td>10,0</td>
+          <td>5,55</td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td class="text-left">Guilherme Mateus Dias Barbosa</td>
+          <td>0,0</td>
+          <td>6,0</td>
+          <td>10,0</td>
+          <td>8,0</td>
+          <td>4,0</td>
+          <td>0,0</td>
+          <td>5,50</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td class="text-left">Leonardo Gonçalves Noleto</td>
+          <td>0,0</td>
+          <td>6,0</td>
+          <td>8,0</td>
+          <td>7,0</td>
+          <td>8,0</td>
+          <td>0,0</td>
+          <td>5,45</td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td class="text-left">André Guilherme Daubermann dos Reis</td>
+          <td>3,0</td>
+          <td>1,0</td>
+          <td>5,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>10,0</td>
+          <td>5,40</td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td class="text-left">Tamires Soares Yule</td>
+          <td>0,0</td>
+          <td>5,0</td>
+          <td>8,0</td>
+          <td>9,0</td>
+          <td>4,0</td>
+          <td>0,0</td>
+          <td>4,95</td>
+        </tr>
+        <tr>
+          <td>22</td>
+          <td class="text-left">Maria Helena Faustinoni Bruno</td>
+          <td>0,0</td>
+          <td>0,0</td>
+          <td>10,0</td>
+          <td>8,0</td>
+          <td>5,0</td>
+          <td>10,0</td>
+          <td>4,95</td>
+        </tr>
+        <tr>
+          <td>23</td>
+          <td class="text-left">Adalgisa Maria Chaib Ferreira</td>
+          <td>0,0</td>
+          <td>4,0</td>
+          <td>7,0</td>
+          <td>9,0</td>
+          <td>6,0</td>
+          <td>0,0</td>
+          <td>4,80</td>
+        </tr>
+        <tr>
+          <td>24</td>
+          <td class="text-left">Elsa Kuhn Klumb</td>
+          <td>0,0</td>
+          <td>9,0</td>
+          <td>1,0</td>
+          <td>8,5</td>
+          <td>6,0</td>
+          <td>0,0</td>
+          <td>4,23</td>
+        </tr>
+        <tr>
+          <td>25</td>
+          <td class="text-left">Francisco Gustavo Carvalho de Sousa</td>
+          <td>0,0</td>
+          <td>6,0</td>
+          <td>1,0</td>
+          <td>7,0</td>
+          <td>8,0</td>
+          <td>10,0</td>
+          <td>4,20</td>
+        </tr>
+        <tr>
+          <td>26</td>
+          <td class="text-left">Flavia Barreira Gonçalves</td>
+          <td>0,0</td>
+          <td>6,0</td>
+          <td>2,0</td>
+          <td>8,0</td>
+          <td>5,0</td>
+          <td>9,0</td>
+          <td>4,10</td>
+        </tr>
+        <tr>
+          <td>27</td>
+          <td class="text-left">Evelin Karina Santos Cavallin</td>
+          <td>0,0</td>
+          <td>2,0</td>
+          <td>8,0</td>
+          <td>5,0</td>
+          <td>6,0</td>
+          <td>0,0</td>
+          <td>4,05</td>
+        </tr>
+        <tr>
+          <td>28</td>
+          <td class="text-left">José Eduardo Santos Barboza da Silva</td>
+          <td>0,0</td>
+          <td>8,0</td>
+          <td>0,0</td>
+          <td>9,0</td>
+          <td>6,0</td>
+          <td>0,0</td>
+          <td>3,85</td>
+        </tr>
+        <tr>
+          <td>29</td>
+          <td class="text-left">Thiago Batista Moreira</td>
+          <td>0,0</td>
+          <td>2,0</td>
+          <td>3,0</td>
+          <td>9,0</td>
+          <td>6,0</td>
+          <td>0,0</td>
+          <td>3,40</td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td class="text-left">Paulo Arthur Almeida do Vale</td>
+          <td>0,0</td>
+          <td>4,0</td>
+          <td>0,0</td>
+          <td>7,0</td>
+          <td>6,0</td>
+          <td>0,0</td>
+          <td>2,75</td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+    <h2>Análise Executiva dos Grupos de Candidatos</h2>
+    <ul>
+      <li>
+        <strong>Faixa A (shortlist imediato):</strong> Verónica Lorena Dovis, Thaísa Tessutti Pinheiro e Daniel Amorim
+        Vieira destacam-se pela aderência notável em requisitos primários, mesclando formação em fisiologia
+        vegetal/biotecnologia e contato direto ou proximidade considerável com a cultura de citros.
+      </li>
+      <li>
+        <strong>Faixa B (alto potencial técnico, com lacunas em citricultura):</strong> Pedro Alexandre Sodrzeieski,
+        Priscilla Falquetto Gomes, Carolina Ovile Mimi, Rafael Leonardo de Almeida e Caroline de Oliveira Timóteo. Este
+        grupo dispõe de massa crítica acadêmica invejável, proximidade geográfica e formação forte em culturas perenes
+        ou análises afins, mas carecem de vivência com citricultura aplicada.
+      </li>
+      <li>
+        <strong>Faixa C (bons perfis, menor aderência final):</strong> O restante dos candidatos possui credenciais
+        sólidas (como pesquisas avançadas e títulos de doutorado), contudo não reúnem de forma competitiva a somatória
+        dos critérios estipulados (seja por ausência em múltiplas culturas perenes, pouca aderência geográfica ou perfil
+        distante do setor privado).
+      </li>
+    </ul>
+
+    
+    <h2>Shortlist Recomendada</h2>
+    <div class="box-destaque">
+      <p><strong>Shortlist Principal (Aderência Direta):</strong> <span class="seal seal-top3">Prioridade</span><span class="seal seal-shortlist">Recomendado</span></p>
+      <ol>
+        <li>Verónica Lorena Dovis</li>
+        <li>Thaísa Tessutti Pinheiro</li>
+        <li>Daniel Amorim Vieira</li>
+        <li>Rafael Leonardo de Almeida</li>
+        <li>Priscilla Falquetto Gomes</li>
+        <li>Caroline de Oliveira Timóteo</li>
+      </ol>
+    </div>
+
+    <div class="box-destaque">
+      <p><strong>Shortlist Ampliado (Aderência Indireta / Curva de Aprendizado):</strong> <span class="seal seal-top10">Top 10</span><span class="seal seal-shortlist">Monitorar</span></p>
+      <ol>
+        <li>Pedro Alexandre Sodrzeieski</li>
+        <li>Carolina Ovile Mimi</li>
+        <li>Maísa de Siqueira Pinto</li>
+        <li>Iasminy Silva Santos</li>
+      </ol>
+    </div>
+
+    
+    <h2>Perfis Individuais</h2>
+
+    <h3>1) Verónica Lorena Dovis</h3>
+    <p>
+      <strong>Resumo:</strong> pesquisadora sênior, PhD UNICAMP, pós-doc IAC, senior research specialist na ICL. Forte
+      experiência em fisiologia/nutrição de citros, projetos em laranja Valencia, eficiência de nitrogênio em citrus,
+      toxicidade por cobre, cursos para citricultores, patente e forte presença no setor privado, base em
+      Campinas/Cordeirópolis.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Alta</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> experiência direta em citricultura, setor privado, TT, SP.</p>
+    <p><strong>Fragilidades:</strong> graduação antiga (2001).</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>2) Thaísa Tessutti Pinheiro</h3>
+    <p>
+      <strong>Resumo:</strong> pesquisadora sênior em biotecnologia vegetal com foco claro em citricultura, incluindo
+      laranja doce transgênica, genômica funcional de Citrus, curso especializado do IAC, gestão de laboratório de
+      micropropagação da Agromillora em Piracicaba.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Alta</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> citricultura molecular, micropropagação, CRISPR, gestão privada.</p>
+    <p><strong>Fragilidades:</strong> menor evidência de atuação de campo em pomar comercial.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/1Q1NKSbS</em></p>
+
+    <hr>
+    <h3>3) Daniel Amorim Vieira</h3>
+    <p>
+      <strong>Resumo:</strong> PhD em Fisiologia Vegetal, pós-doc, experiência recente com mudas cítricas, Ponkan,
+      Citrus reticulata e também manga, café, mamão, melão, videira.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Alta</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Média</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> combinação rara de citros + outras frutíferas + forte produção científica.</p>
+    <p><strong>Fragilidades:</strong> base atual no Nordeste.</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>4) Pedro Alexandre Sodrzeieski</h3>
+    <p>
+      <strong>Resumo:</strong> agrônomo, MSc em Fisiologia Vegetal, doutorando em Bioinformática na UFMG; experiência
+      com Passiflora, camu-camu, pupunha, açaí, Campomanesia aurea; forte em bioinformática e fisiologia.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> ciência moderna, internacionalização, habilidades computacionais.</p>
+    <p><strong>Fragilidades:</strong> sem citricultura direta.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/zCMNVDhe</em></p>
+
+    <hr>
+    <h3>5) Priscilla Falquetto Gomes</h3>
+    <p>
+      <strong>Resumo:</strong> agrônoma, mestre e doutoranda em Fisiologia Vegetal na UFV, experiência com pêssego,
+      blueberry, sweet cherry, café, banana; boa produção em fisiologia de frutas; MG.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> publicações recentes, fisiologia robusta, proximidade geográfica.</p>
+    <p><strong>Fragilidades:</strong> sem citros e pouca vivência privada.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/Kb999Ocv</em></p>
+
+    <hr>
+    <h3>6) Carolina Ovile Mimi</h3>
+    <p>
+      <strong>Resumo:</strong> professora substituta na UNESP Botucatu, atuação forte em Annona spp. e Vaccinium
+      corymbosum, fisiologia e estresse hídrico.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Baixa</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> SP, fisiologia de frutíferas, boa produção.</p>
+    <p><strong>Fragilidades:</strong> sem citricultura e pouca interface privada/TT.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/6OEOjiEG</em></p>
+
+    <hr>
+    <h3>7) Rafael Leonardo de Almeida</h3>
+    <p>
+      <strong>Resumo:</strong> pós-doc na UNICAMP/Campinas, forte em fotossíntese e fisiologia; contato pontual com
+      limão-cravo/rangpur lime.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> Campinas, fisiologia forte, publicações.</p>
+    <p><strong>Fragilidades:</strong> citricultura periférica.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/E1VCaMAQ</em></p>
+
+    <hr>
+    <h3>8) Caroline de Oliveira Timóteo</h3>
+    <p>
+      <strong>Resumo:</strong> pós-doc UFLA/INCT Café, experiência em pitaya, physalis, macaúba, gabiroba, café, cultura
+      de tecidos e criopreservação.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> biotecnologia e perenes.</p>
+    <p><strong>Fragilidades:</strong> zero citros.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/ud2OQI3h</em></p>
+
+    <hr>
+    <h3>9) Maísa de Siqueira Pinto</h3>
+    <p>
+      <strong>Resumo:</strong> pós-doc na UNICAMP, formação UFLA/ESALQ, experiência em embriogênese somática,
+      criopreservação em café, teca e frutas nativas.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> eixo MG-SP, biotecnologia avançada.</p>
+    <p><strong>Fragilidades:</strong> ausência de citros e pouca vivência privada.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/2HjK0vyV</em></p>
+
+    <hr>
+    <h3>10) Iasminy Silva Santos</h3>
+    <p>
+      <strong>Resumo:</strong> pesquisadora com forte biotecnologia/fisiologia em café, cana e abacaxi, Embrapa
+      Agroenergia, produção científica consistente.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> perenes relevantes, ciência forte.</p>
+    <p><strong>Fragilidades:</strong> sem citros.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/OyPFyXFX</em></p>
+
+    <hr>
+    <h3>11) Lubia da Silva Teixeira</h3>
+    <p>
+      <strong>Resumo:</strong> pós-doc EPAMIG, experiência com café, dendezeiro, licuri e tomate; forte em
+      fisiologia/nutrição.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> MG, perenes, fisiologia sólida.</p>
+    <p><strong>Fragilidades:</strong> pouca interface privada/internacional e sem citros.</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>12) Daniel Gomes Coelho</h3>
+    <p>
+      <strong>Resumo:</strong> pesquisador Bayer, PhD UFV, experiência internacional, forte produção e setor privado;
+      sem citros.
+    </p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Baixa</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> produção forte, setor privado, perfil aplicado.</p>
+    <p><strong>Fragilidades:</strong> foco principal fora de citros/frutíferas.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/s1cBLdLJ</em></p>
+
+    <hr>
+    <h3>13) Marcio Shigueaki Mito</h3>
+    <p><strong>Resumo:</strong> professor UEM, bioquímica/fisiologia, parcerias com BASF; sem citros práticos.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Baixa</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> parceria BASF, base científica sólida, PR.</p>
+    <p><strong>Fragilidades:</strong> citros quase inexistente e foco mais laboratorial.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/7u2leQbc</em></p>
+
+    <hr>
+    <h3>14) Marcelle Ferreira Silva</h3>
+    <p><strong>Resumo:</strong> pós-doc UFV, perfil molecular e estresse abiótico muito forte, internacionalização.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Baixa</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> internacionalização e produção de alto impacto.</p>
+    <p><strong>Fragilidades:</strong> experiência em frutíferas/citros muito limitada.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/gfDIz1qB</em></p>
+
+    <hr>
+    <h3>15) Rafaela da Silva Arruda</h3>
+    <p><strong>Resumo:</strong> PhD em fisiologia, boa produtividade recente, passagem por SP.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> produção forte, fitotecnia/fisiologia sólida.</p>
+    <p><strong>Fragilidades:</strong> sem citros e sem setor privado robusto.</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>16) Bruno Guilherme Gonçalves</h3>
+    <p><strong>Resumo:</strong> PhD em Fisiologia Vegetal, MG, foco em sementes/soja; atualmente educação básica.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Baixa</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> boa formação e localização.</p>
+    <p><strong>Fragilidades:</strong> hoje na educação básica e sem citros.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/jNMT9zPB</em></p>
+
+    <hr>
+    <h3>17) Isadora Rodrigues Medina Santana</h3>
+    <p><strong>Resumo:</strong> pós-doc UFV, fotossíntese, nutrição mineral e estresse abiótico; MG.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Baixa</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> trajetória integral em MG e boa formação fisiológica.</p>
+    <p><strong>Fragilidades:</strong> pouca evidência em frutíferas lenhosas e nenhuma em citros.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/he9yGOaj</em></p>
+
+    <hr>
+    <h3>18) Guilherme Mateus Dias Barbosa</h3>
+    <p><strong>Resumo:</strong> PhD UFV/Embrapa, café e tomate, perfil acadêmico.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> encaixe geográfico e formação aderente.</p>
+    <p><strong>Fragilidades:</strong> perfil muito acadêmico e sem citros.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/QQQwPslQ</em></p>
+
+    <hr>
+    <h3>19) Leonardo Gonçalves Noleto</h3>
+    <p><strong>Resumo:</strong> doutor UNICAMP, passagem por consultoria privada e viveiro, produção mais antiga.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> experiência privada e vínculo prévio com SP.</p>
+    <p><strong>Fragilidades:</strong> produção científica descontinuada e trajetória menos recente no tema.</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>20) André Guilherme Daubermann dos Reis</h3>
+    <p><strong>Resumo:</strong> PhD ESALQ/USP, internacionalização, contato acadêmico com greening/HLB.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Baixa</span> | PROX
+      <span class="badge">Média</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> alto nível científico, patente, experiência internacional.</p>
+    <p><strong>Fragilidades:</strong> citros ainda superficial e base atual fora do eixo.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/rZhlObk1</em></p>
+
+    <hr>
+    <h3>21) Tamires Soares Yule</h3>
+    <p><strong>Resumo:</strong> ecofisiologia/anatomia, espécies nativas/frutíferas do MS.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> boa ciência e proximidade territorial razoável.</p>
+    <p><strong>Fragilidades:</strong> sem citros e pouca aplicação setorial.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/09WQDXx6</em></p>
+
+    <hr>
+    <h3>22) Maria Helena Faustinoni Bruno</h3>
+    <p><strong>Resumo:</strong> trainee técnica em Campinas, biologia molecular/fisiologia.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Baixa</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> está em SP e em ambiente tecnológico.</p>
+    <p><strong>Fragilidades:</strong> pouca maturidade aplicada e sem frutíferas/citros.</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>23) Adalgisa Maria Chaib Ferreira</h3>
+    <p><strong>Resumo:</strong> doutora em Botânica, gestão pública, espécies do Cerrado.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> gestão, genética/melhoramento, extensão.</p>
+    <p><strong>Fragilidades:</strong> pouca conexão direta com citros ou fruticultura comercial.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/F02budPk</em></p>
+
+    <hr>
+    <h3>24) Elsa Kuhn Klumb</h3>
+    <p><strong>Resumo:</strong> fisiologia de frutíferas temperadas, RS.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Baixa</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> perenes, RNA-seq, estresse abiótico.</p>
+    <p><strong>Fragilidades:</strong> distância geográfica forte e ausência de citros.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/RDJhWP2c</em></p>
+
+    <hr>
+    <h3>25) Francisco Gustavo Carvalho de Sousa</h3>
+    <p><strong>Resumo:</strong> supervisor de fazenda experimental, fisiologia e gestão.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Baixa</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Alta</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> operação experimental, instrumentação, multidisciplinaridade.</p>
+    <p><strong>Fragilidades:</strong> sem citros e distante do eixo SP.</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>26) Flavia Barreira Gonçalves</h3>
+    <p><strong>Resumo:</strong> doutora em Produção Vegetal, dendezeiro e solo-planta.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Baixa</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Alta</span>
+    </p>
+    <p><strong>Forças:</strong> produção consistente e gestão universitária.</p>
+    <p><strong>Fragilidades:</strong> geografia desfavorável e pouca vivência privada/internacional.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/SQTUO3fn</em></p>
+
+    <hr>
+    <h3>27) Evelin Karina Santos Cavallin</h3>
+    <p><strong>Resumo:</strong> professora de biologia no DF, botânica/meteorologia/TI.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Baixa</span> | PROX
+      <span class="badge">Alta</span> | FORM <span class="badge">Média</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> perfil interdisciplinar e boa proximidade macro.</p>
+    <p><strong>Fragilidades:</strong> baixa densidade recente no tema e nenhuma citricultura.</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>28) José Eduardo Santos Barboza da Silva</h3>
+    <p><strong>Resumo:</strong> professor IF Baiano, forte em frutíferas do semiárido.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Alta</span> | PROX
+      <span class="badge">Baixa</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> ampla experiência em culturas frutíferas/perenes.</p>
+    <p><strong>Fragilidades:</strong> distância geográfica e ausência de citros.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/MtwvEw4O</em></p>
+
+    <hr>
+    <h3>29) Thiago Batista Moreira</h3>
+    <p><strong>Resumo:</strong> doutor em Botânica, instrumental analítico forte.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Baixa</span> | PROX
+      <span class="badge">Baixa</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> técnicas laboratoriais avançadas e boa produção.</p>
+    <p><strong>Fragilidades:</strong> foco pouco aderente à vaga e base no Amazonas.</p>
+    <p><em>Fonte: histórico consolidado da análise desta conversa.</em></p>
+
+    <hr>
+    <h3>30) Paulo Arthur Almeida do Vale</h3>
+    <p><strong>Resumo:</strong> biotecnologia e micropropagação, foco florestal/medicinal.</p>
+    <p>
+      <strong>Aderência:</strong> CIT <span class="badge">Baixa</span> | PER <span class="badge">Média</span> | PROX
+      <span class="badge">Baixa</span> | FORM <span class="badge">Alta</span> | MULTI <span class="badge">Média</span> |
+      GRAD <span class="badge">Baixa</span>
+    </p>
+    <p><strong>Forças:</strong> laboratório e clonagem vegetal.</p>
+    <p><strong>Fragilidades:</strong> baixa aderência temática e territorial.</p>
+    <p><em>Fonte: https://www.genspark.ai/api/files/s/sY40NIvM</em></p>
+
+    
+    <h2>Conclusão Executiva</h2>
+    <p>
+      Recomenda-se objetivamente a convocação para entrevista imediata dos 3 primeiros nomes da lista:
+      <strong>Verónica Lorena Dovis</strong>, <strong>Thaísa Tessutti Pinheiro</strong> e
+      <strong>Daniel Amorim Vieira</strong>. Estes candidatos equilibram com precisão as necessidades técnicas de
+      atuação na cadeia de citros, fitotecnia avançada e proximidade ou atuação comercial aplicável.
+    </p>
+    <p>
+      Para um recorte estritamente científico que aceite viabilizar uma curva de aprendizado operacional em
+      citricultura, ganham destaque complementar os perfis de Rafael Leonardo de Almeida, Priscilla Falquetto Gomes,
+      Caroline de Oliveira Timóteo e Pedro Alexandre Sodrzeieski, detentores de robusto background fisiológico em
+      culturas relevantes.
+    </p>
+    <p>
+      Reforça-se, por fim, que o atual documento constitui um recorte parcial (30 currículos) e está sujeito a revisões
+      táticas de ranking e recomendação assim que os 15 perfis remanescentes forem concluídos e consolidados à análise.
+    </p>
+
+    
+    <h2>Referências e Fontes Utilizadas</h2>
+    <ul>
+      <li>Verónica Lorena Dovis: histórico consolidado da análise desta conversa</li>
+      <li>Thaísa Tessutti Pinheiro: https://www.genspark.ai/api/files/s/1Q1NKSbS</li>
+      <li>Daniel Amorim Vieira: histórico consolidado da análise desta conversa</li>
+      <li>Pedro Alexandre Sodrzeieski: https://www.genspark.ai/api/files/s/zCMNVDhe</li>
+      <li>Priscilla Falquetto Gomes: https://www.genspark.ai/api/files/s/Kb999Ocv</li>
+      <li>Carolina Ovile Mimi: https://www.genspark.ai/api/files/s/6OEOjiEG</li>
+      <li>Rafael Leonardo de Almeida: https://www.genspark.ai/api/files/s/E1VCaMAQ</li>
+      <li>Caroline de Oliveira Timóteo: https://www.genspark.ai/api/files/s/ud2OQI3h</li>
+      <li>Maísa de Siqueira Pinto: https://www.genspark.ai/api/files/s/2HjK0vyV</li>
+      <li>Iasminy Silva Santos: https://www.genspark.ai/api/files/s/OyPFyXFX</li>
+      <li>Lubia da Silva Teixeira: histórico consolidado da análise desta conversa</li>
+      <li>Daniel Gomes Coelho: https://www.genspark.ai/api/files/s/s1cBLdLJ</li>
+      <li>Marcio Shigueaki Mito: https://www.genspark.ai/api/files/s/7u2leQbc</li>
+      <li>Marcelle Ferreira Silva: https://www.genspark.ai/api/files/s/gfDIz1qB</li>
+      <li>Rafaela da Silva Arruda: histórico consolidado da análise desta conversa</li>
+      <li>Bruno Guilherme Gonçalves: https://www.genspark.ai/api/files/s/jNMT9zPB</li>
+      <li>Isadora Rodrigues Medina Santana: https://www.genspark.ai/api/files/s/he9yGOaj</li>
+      <li>Guilherme Mateus Dias Barbosa: https://www.genspark.ai/api/files/s/QQQwPslQ</li>
+      <li>Leonardo Gonçalves Noleto: histórico consolidado da análise desta conversa</li>
+      <li>André Guilherme Daubermann dos Reis: https://www.genspark.ai/api/files/s/rZhlObk1</li>
+      <li>Tamires Soares Yule: https://www.genspark.ai/api/files/s/09WQDXx6</li>
+      <li>Maria Helena Faustinoni Bruno: histórico consolidado da análise desta conversa</li>
+      <li>Adalgisa Maria Chaib Ferreira: https://www.genspark.ai/api/files/s/F02budPk</li>
+      <li>Elsa Kuhn Klumb: https://www.genspark.ai/api/files/s/RDJhWP2c</li>
+      <li>Francisco Gustavo Carvalho de Sousa: histórico consolidado da análise desta conversa</li>
+      <li>Flavia Barreira Gonçalves: https://www.genspark.ai/api/files/s/SQTUO3fn</li>
+      <li>Evelin Karina Santos Cavallin: histórico consolidado da análise desta conversa</li>
+      <li>José Eduardo Santos Barboza da Silva: https://www.genspark.ai/api/files/s/MtwvEw4O</li>
+      <li>Thiago Batista Moreira: histórico consolidado da análise desta conversa</li>
+      <li>Paulo Arthur Almeida do Vale: https://www.genspark.ai/api/files/s/sY40NIvM</li>
+    </ul>
+  
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+</div><div class="tab-panel" id="tab-content-fruticultura" style="display:none">
+
+    
+    <h1>
+      Relatório Técnico-Gerencial<br><span style="font-size: 0.7em">Avaliação dos 20 Novos Currículos | Seleção em Citricultura e Fruticultura</span>
+    </h1>
+    <div class="subtitle">Ranking técnico ponderado, leitura executiva e shortlist recomendada</div>
+    <div class="date-ref">Data de referência: 04/05/2026</div>
+
+    <hr>
+
+    
+    <h2>2. Sumário Executivo</h2>
+    <div class="summary-card">
+      <h4>Melhor aderência em citricultura</h4>
+      <p>
+        <strong>Camilla de Andrade Pacheco</strong>: Profissional de altíssima especialização em citros, com nota máxima
+        no critério específico (10/10), experiência consolidada no setor privado (Citrosuco) e forte atuação em desafios
+        reais da cultura (HLB, resistência à alternária, melhoramento genético).
+      </p>
+    </div>
+    <div class="summary-card">
+      <h4>Melhor equilíbrio geral</h4>
+      <p>
+        <strong>Emiliano Santarosa e Pedro Maranha Peche</strong>: Ambos apresentam sólida base em fisiologia,
+        fitotecnia e extensão, com pontuações excelentes em múltiplas culturas perenes, histórico de transferência de
+        tecnologia e capacidade de liderança técnica. Equilibram rigor científico e aplicação prática.
+      </p>
+    </div>
+    <div class="summary-card">
+      <h4>Perfis mais jovens</h4>
+      <p>
+        <strong>Luanna F. Pereira, Graziela G. Tártari, Matheus A. Destro e João C. Vilvert</strong>: Candidatos com
+        graduação concluída após 2015, apresentando teses recentes, forte domínio de métodos modernos de pesquisa e alta
+        produtividade acadêmica. Trazem inovação, embora demandem maturação na operação de citros.
+      </p>
+    </div>
+    <div class="summary-card">
+      <h4>Principais riscos</h4>
+      <p>
+        A amostra apresenta um grande distanciamento prático da citricultura comercial na maioria dos currículos
+        (ausência direta em cerca de 75% dos avaliados). Há também forte barreira geográfica, com muitos talentos
+        alocados nas regiões Sul e Norte/Nordeste. Outro risco é o viés estritamente acadêmico de parte dos candidatos,
+        com pouca interface com o setor produtivo corporativo.
+      </p>
+    </div>
+
+    <hr>
+
+    
+    <h2>3. Objetivo e Escopo</h2>
+    <p>
+      Este relatório apresenta a avaliação técnica, ranqueamento e leitura gerencial de 20 novos currículos (anexados e
+      analisados previamente) para a posição em aberto nas áreas de Citricultura e Fruticultura. O escopo abrange a
+      aplicação de uma matriz quantitativa de critérios, visando identificar os perfis mais aderentes às necessidades
+      operacionais e de P&amp;D, gerando uma recomendação objetiva para entrevistas (shortlist).
+    </p>
+
+    <hr>
+
+    
+    <h2>4. Metodologia e Critérios</h2>
+    <p>
+      A avaliação utilizou uma escala de <strong>0 a 10</strong> para cada critério. A classificação obedece às
+      seguintes <strong>Faixas de Aderência</strong>:
+    </p>
+    <ul>
+      <li><strong>Alta:</strong> 7,0 a 10</li>
+      <li><strong>Média:</strong> 4,0 a 6,99</li>
+      <li><strong>Baixa:</strong> 0 a 3,99</li>
+    </ul>
+
+    <p>Os critérios e respectivos pesos são:</p>
+    <ul>
+      <li><strong>CIT:</strong> Experiência em Citricultura – 20%</li>
+      <li><strong>PER:</strong> Experiência em outras Frutíferas/Perenes – 20%</li>
+      <li><strong>PROX:</strong> Proximidade com São Paulo ou estados vizinhos – 25%</li>
+      <li><strong>FORM:</strong> Formação e produção científica em Fitotecnia, Fisiologia ou Melhoramento – 15%</li>
+      <li>
+        <strong>MULTI:</strong> Experiência multidisciplinar, iniciativa privada, internacional e transferência de
+        tecnologia – 15%
+      </li>
+      <li><strong>GRAD:</strong> Graduação concluída após 2015 – 5%</li>
+    </ul>
+
+    <p><strong>Padronização do critério GRAD:</strong></p>
+    <ul>
+      <li>Nota 10: Graduação concluída em 2016 ou depois.</li>
+      <li>Nota 5: Graduação concluída em 2015 (caso limítrofe).</li>
+      <li>Nota 0: Graduação concluída em 2014 ou antes.</li>
+    </ul>
+
+    <div class="formula-box">
+      NF = (0,20 × CIT) + (0,20 × PER) + (0,25 × PROX) + (0,15 × FORM) + (0,15 × MULTI) + (0,05 × GRAD)
+    </div>
+
+    <div class="legend-box">
+      <strong>Legenda de Cores da Nota Final (NF):</strong><br>
+      <span class="nf-badge nf-dark-green">8,5 a 10</span> Excelente (Verde Escuro) |
+      <span class="nf-badge nf-green">7,0 a 8,49</span> Muito Bom (Verde) |
+      <span class="nf-badge nf-amber">5,5 a 6,99</span> Moderado (Âmbar) |
+      <span class="nf-badge nf-orange">4,0 a 5,49</span> Baixo (Laranja) |
+      <span class="nf-badge nf-red">&lt; 4,0</span> Insuficiente (Vermelho)<br><br>
+      <strong>Legenda de Selos:</strong><br>
+      <span class="badge badge-top3">Top 3</span> Maiores notas gerais.
+      <span class="badge badge-top10">Top 10</span> Grupo principal de excelência.
+      <span class="badge badge-shortlist-main">Shortlist principal</span> Prioridade imediata para entrevista.
+      <span class="badge badge-shortlist-amp">Shortlist ampliado</span> Opções secundárias fortes.
+      <span class="badge badge-jovem">Jovem destaque</span> Graduação pós-2015 com NF alta/média.
+      <span class="badge badge-senior">Senior specialist</span> Extensa bagagem com formação anterior.
+    </div>
+
+    <hr>
+
+    
+    <h2>5. Ranking Geral dos 20 Novos Candidatos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th class="text-left">Candidato</th>
+          <th>CIT</th>
+          <th>PER</th>
+          <th>PROX</th>
+          <th>FORM</th>
+          <th>MULTI</th>
+          <th>GRAD</th>
+          <th>NF</th>
+          <th>Faixa</th>
+          <th class="text-left">Observação Executiva</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="text-left"><strong>Camilla de A. Pacheco</strong></td>
+          <td>10</td>
+          <td>8.5</td>
+          <td>10</td>
+          <td>9.5</td>
+          <td>10</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-dark-green">9.13</span></td>
+          <td>Alta</td>
+          <td class="text-left">Melhoramento corporativo (Citrosuco). Especialista HLB.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="text-left"><strong>Emiliano Santarosa</strong></td>
+          <td>9</td>
+          <td>10</td>
+          <td>8</td>
+          <td>10</td>
+          <td>9</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-dark-green">8.65</span></td>
+          <td>Alta</td>
+          <td class="text-left">Sênior Embrapa. Citros, manejo, fisiologia e TT robustos.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="text-left"><strong>Pedro Maranha Peche</strong></td>
+          <td>6.5</td>
+          <td>10</td>
+          <td>9</td>
+          <td>10</td>
+          <td>10</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-dark-green">8.55</span></td>
+          <td>Alta</td>
+          <td class="text-left">Professor UFLA, líder em extensão, forte em perenes.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="text-left"><strong>Paula A. Nascimento</strong></td>
+          <td>9</td>
+          <td>9.5</td>
+          <td>8</td>
+          <td>9</td>
+          <td>9.5</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-green">8.48</span></td>
+          <td>Alta</td>
+          <td class="text-left">Anatomia de citros/mudas, ótima difusão técnica, MG.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="text-left"><strong>Samanta S. de Campos</strong></td>
+          <td>9</td>
+          <td>10</td>
+          <td>7</td>
+          <td>9</td>
+          <td>6</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-green">7.80</span></td>
+          <td>Alta</td>
+          <td class="text-left">Melhoramento de citros, biotecnologia, foco Sul/SC.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="text-left"><strong>Taís Altmann</strong></td>
+          <td>9</td>
+          <td>9.5</td>
+          <td>4</td>
+          <td>10</td>
+          <td>10</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-green">7.70</span></td>
+          <td>Alta</td>
+          <td class="text-left">P&amp;D privado. Doutorado com porta-enxertos de citros. RS.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="text-left"><strong>Luanna F. Pereira</strong></td>
+          <td>4</td>
+          <td>10</td>
+          <td>7</td>
+          <td>10</td>
+          <td>6</td>
+          <td>10</td>
+          <td><span class="nf-badge nf-green">7.45</span></td>
+          <td>Alta</td>
+          <td class="text-left">Jovem brilhante (maracujá/café). Citros apenas teórico.</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="text-left"><strong>Renata Koyama</strong></td>
+          <td>0</td>
+          <td>10</td>
+          <td>10</td>
+          <td>10</td>
+          <td>8</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-green">7.20</span></td>
+          <td>Alta</td>
+          <td class="text-left">Especialista UC Davis, PR. Sem citros, foco uvas.</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="text-left"><strong>Cristhian L. Fenili</strong></td>
+          <td>0</td>
+          <td>10</td>
+          <td>7</td>
+          <td>10</td>
+          <td>6</td>
+          <td>10</td>
+          <td><span class="nf-badge nf-amber">6.65</span></td>
+          <td>Média</td>
+          <td class="text-left">Mestre/Doutor em frutas temperadas, sem citros. SC.</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td class="text-left"><strong>Lucas D. R. Marchioretto</strong></td>
+          <td>0</td>
+          <td>10</td>
+          <td>5</td>
+          <td>10</td>
+          <td>10</td>
+          <td>5</td>
+          <td><span class="nf-badge nf-amber">6.50</span></td>
+          <td>Média</td>
+          <td class="text-left">Inovação, IA, sensores, maçã/berries. Sem citros.</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td class="text-left">Elias Ariel de Moura</td>
+          <td>5</td>
+          <td>10</td>
+          <td>0</td>
+          <td>10</td>
+          <td>8</td>
+          <td>5</td>
+          <td><span class="nf-badge nf-amber">5.95</span></td>
+          <td>Média</td>
+          <td class="text-left">Frutas tropicais, internacional, isolado em RR/RN.</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td class="text-left">Graziela G. Tártari</td>
+          <td>0</td>
+          <td>9</td>
+          <td>5</td>
+          <td>9</td>
+          <td>7</td>
+          <td>10</td>
+          <td><span class="nf-badge nf-amber">5.95</span></td>
+          <td>Média</td>
+          <td class="text-left">Destaque em maracujá, boa formação, sem citros.</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td class="text-left">Michel A. Gonçalves</td>
+          <td>4</td>
+          <td>10</td>
+          <td>1</td>
+          <td>10</td>
+          <td>9</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-amber">5.90</span></td>
+          <td>Média</td>
+          <td class="text-left">Gestão pública no RS, fruticultura ampla, citros menor.</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td class="text-left">Fabrício Carlotto Ribeiro</td>
+          <td>0</td>
+          <td>10</td>
+          <td>3</td>
+          <td>10</td>
+          <td>10</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-amber">5.75</span></td>
+          <td>Média</td>
+          <td class="text-left">Sênior em olivicultura e consultoria privada, sem citros.</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td class="text-left">João Claudio Vilvert</td>
+          <td>0</td>
+          <td>10</td>
+          <td>2</td>
+          <td>10</td>
+          <td>7</td>
+          <td>10</td>
+          <td><span class="nf-badge nf-amber">5.55</span></td>
+          <td>Média</td>
+          <td class="text-left">Jovem com pós-colheita, estatística. Sem citros. Nordeste.</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td class="text-left">Tiago da S. Camelatto</td>
+          <td>2</td>
+          <td>9.5</td>
+          <td>2</td>
+          <td>8</td>
+          <td>7</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-orange">5.05</span></td>
+          <td>Média</td>
+          <td class="text-left">Manejo de viveiros, sulista, baixa aderência a citros.</td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td class="text-left">Matheus de A. Destro</td>
+          <td>0</td>
+          <td>8</td>
+          <td>2</td>
+          <td>6</td>
+          <td>9</td>
+          <td>10</td>
+          <td><span class="nf-badge nf-orange">4.85</span></td>
+          <td>Média</td>
+          <td class="text-left">Berries, orgânicos, extensão. Sem citros. Mestrando DF.</td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td class="text-left">Luís G. de Souza e Souza</td>
+          <td>2</td>
+          <td>9</td>
+          <td>0</td>
+          <td>9</td>
+          <td>6</td>
+          <td>5</td>
+          <td><span class="nf-badge nf-orange">4.70</span></td>
+          <td>Média</td>
+          <td class="text-left">Amazônia, orgânicos, maracujá, academia Norte.</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td class="text-left">Vinicius M. de Souza</td>
+          <td>0</td>
+          <td>5</td>
+          <td>2</td>
+          <td>9</td>
+          <td>7</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-red">3.90</span></td>
+          <td>Baixa</td>
+          <td class="text-left">Sênior Embrapa Roraima, ausência de citros/proximidade.</td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td class="text-left">Jamayra Araújo</td>
+          <td>0</td>
+          <td>8</td>
+          <td>0</td>
+          <td>7.5</td>
+          <td>5</td>
+          <td>0</td>
+          <td><span class="nf-badge nf-red">3.48</span></td>
+          <td>Baixa</td>
+          <td class="text-left">Foco ambiental/florestal IBAMA/Acre, sem citros.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    
+    <h2>6. Análise Executiva por Faixas de Aderência</h2>
+    <p>
+      <strong>Faixa Alta (NF 7,0 a 10):</strong> Neste grupo estão os candidatos prontos para entrevista técnica
+      prioritária. Camilla de A. Pacheco, Emiliano Santarosa e Pedro M. Peche são perfis robustos que unem conhecimento
+      em citros e outras fruteiras a um forte apelo de extensão e setor privado. Paula Nascimento e Taís Altmann agregam
+      pesquisas valiosas sobre porta-enxertos de citros, e Samanta tem forte base em melhoramento. Luanna e Renata
+      entram na faixa por excelência técnica e territorial/idade, mesmo necessitando curva de aprendizado em citros.
+    </p>
+
+    <p>
+      <strong>Faixa Média (NF 4,0 a 6,99):</strong> Perfis com excelente base em fitotecnia e fisiologia de fruteiras de
+      clima temperado ou tropical, mas com lacunas relevantes para a vaga: ou total ausência de citros, ou localização
+      geográfica impeditiva (Acre, Roraima, RS). Lucas Marchioretto e João Vilvert possuem skills modernos (IA,
+      estatística avançada), mas carecem de know-how no <i>core business</i> cítrico.
+    </p>
+
+    <p>
+      <strong>Faixa Baixa (NF abaixo de 4,0):</strong> Perfis menos aderentes no recorte atual. Tratam-se de
+      profissionais muito direcionados a outras áreas (florestal, ambiental) ou isolados geograficamente sem fitotecnia
+      cítrica compensatória.
+    </p>
+
+    <hr>
+
+    
+    <h2>7. Shortlist Recomendada</h2>
+
+    <h3>Shortlist Principal</h3>
+    <ul>
+      <li>
+        <strong>Camilla de Andrade Pacheco:</strong> Aderência total ao negócio cítrico, vivência corporativa e
+        melhoramento genético.
+      </li>
+      <li>
+        <strong>Emiliano Santarosa:</strong> Autoridade técnica, experiência comprovada com citros e difusão na Embrapa.
+      </li>
+      <li>
+        <strong>Pedro Maranha Peche:</strong> Capacidade excepcional de extensão e vivência com propagação de mudas de
+        citros.
+      </li>
+      <li>
+        <strong>Paula Almeida Nascimento:</strong> Conhecimento profundo em anatomia e qualidade de mudas cítricas, com
+        forte poder de comunicação.
+      </li>
+      <li>
+        <strong>Samanta Siqueira de Campos:</strong> Base sólida em biotecnologia e melhoramento genético focado em
+        porta-enxertos.
+      </li>
+      <li><strong>Taís Altmann:</strong> Especialista em propagação de citros com P&amp;D ativo na iniciativa privada.</li>
+    </ul>
+
+    <h3>Shortlist Ampliado</h3>
+    <ul>
+      <li>
+        <strong>Luanna Fernandes Pereira:</strong> Jovem talento com ciência impecável, flexibilidade e fitotecnia
+        moderna.
+      </li>
+      <li>
+        <strong>Renata Koyama:</strong> Formação <i>premium</i>, localizada estrategicamente no PR, excelente
+        fisiologista de fruteiras.
+      </li>
+      <li>
+        <strong>Cristhian Leonardo Fenili:</strong> Alta produtividade em pomares temperados, aplicável a fisiologia de
+        estresse.
+      </li>
+      <li>
+        <strong>Lucas De Ross Marchioretto:</strong> Visão inovadora (IA, visão computacional) que pode oxigenar os
+        processos agronômicos da citricultura.
+      </li>
+    </ul>
+
+    <div class="managerial-box">
+      <h4>Recomendações Práticas para Entrevista (Leitura Gerencial)</h4>
+      <p>Ao abordar os candidatos da shortlist, sugere-se validar os seguintes pontos:</p>
+      <ul>
+        <li>
+          <strong>Aderência à Operação vs. P&amp;D:</strong> Especialmente para perfis de academia (como Peche, Nascimento e
+          Campos), testar a disposição para a rotina "mão na massa" e agilidade do setor corporativo.
+        </li>
+        <li>
+          <strong>Profundidade em Citros:</strong> Para nomes do Shortlist Ampliado, investigar o interesse e a
+          velocidade de aprendizado requerida para migrar o <i>know-how</i> de maçã/uva/maracujá para citros.
+        </li>
+        <li>
+          <strong>Disponibilidade Geográfica:</strong> Confirmar mobilidade, sobretudo para candidatos consolidados na
+          região Sul (Santarosa, Altmann).
+        </li>
+        <li>
+          <strong>Maturidade em TT:</strong> Explorar como lidariam com a Transferência de Tecnologia diretamente para
+          fazendeiros e parceiros privados, saindo da linguagem puramente científica.
+        </li>
+      </ul>
+    </div>
+
+    <hr>
+
+    
+    <h2>8. Perfis Individuais Analíticos</h2>
+
+    <h3>Top 10 (Perfis Detalhados)</h3>
+
+    <div class="profile-card">
+      <h3>
+        1. Camilla de Andrade Pacheco <span class="badge badge-top3">Top 3</span>
+        <span class="badge badge-shortlist-main">Shortlist principal</span>
+        <span class="badge badge-senior">Senior specialist</span>
+      </h3>
+      <p><span class="nf-badge nf-dark-green">NF: 9.13</span></p>
+      <p>
+        <strong>Resumo:</strong> Eng. Agrônoma (UFSCar, 2008), MSc IAC (2010), PhD IAC (2015), pós-doc Fundecitrus
+        (2021). Atua como pesquisadora de melhoramento genético na Citrosuco. Forte atuação com HLB, tangerinas,
+        resistência à alternária e manejo de coberturas. Possui vivência com outras perenes e experiência internacional
+        na França.
+      </p>
+      <p>
+        <strong>Forças:</strong> Citricultura comercial robusta, setor privado (Citrosuco), presença em SP, especialista
+        em melhoramento de citros.
+      </p>
+      <p><strong>Fragilidades:</strong> Graduação antiga (2008).</p>
+      <p>
+        <strong>Leitura Executiva:</strong> Candidata pronta para assumir desafios técnicos de alta complexidade.
+        Combina bagagem IAC/Fundecitrus com a velocidade exigida pelo ambiente privado.
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/oWhai56e" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        2. Emiliano Santarosa <span class="badge badge-top3">Top 3</span>
+        <span class="badge badge-shortlist-main">Shortlist principal</span>
+        <span class="badge badge-senior">Senior specialist</span>
+      </h3>
+      <p><span class="nf-badge nf-dark-green">NF: 8.65</span></p>
+      <p>
+        <strong>Resumo:</strong> Agrônomo (2006), MSc Fitotecnia (2009), PhD Fitotecnia/Fisiologia e Manejo (2013).
+        Supervisor na Embrapa Florestas (PR). Mestrado focado em laranjeira Valência, publicações em manejo e poda.
+        Ampla vivência em viticultura e integração lavoura-pecuária-floresta.
+      </p>
+      <p>
+        <strong>Forças:</strong> Fitotecnia de excelência, experiência direta em citros, peso institucional da Embrapa,
+        forte transferência de tecnologia.
+      </p>
+      <p>
+        <strong>Fragilidades:</strong> Perfil sênior que pode não se enquadrar se a vaga buscar um profissional júnior
+        recém-formado.
+      </p>
+      <p>
+        <strong>Leitura Executiva:</strong> Autoridade técnica. Excelente para liderar projetos agronômicos de longo
+        prazo e relacionamento institucional no eixo PR/SP.
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/NNJY6hTW" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        3. Pedro Maranha Peche <span class="badge badge-top3">Top 3</span>
+        <span class="badge badge-shortlist-main">Shortlist principal</span>
+      </h3>
+      <p><span class="nf-badge nf-dark-green">NF: 8.55</span></p>
+      <p>
+        <strong>Resumo:</strong> Professor de Fruticultura na UFLA. Agronomia (2010), PhD em Fitotecnia (2015). Pesquisa
+        produção de porta-enxertos de limoeiro em hidroponia, porém atua densamente com oliveira, videira, pitaia e
+        frutas de clima temperado/subtropical. Doutorado na Espanha.
+      </p>
+      <p>
+        <strong>Forças:</strong> Comunicação ímpar, atuação próxima a SP (MG), versatilidade com diversas frutíferas e
+        parceria ativa com setor privado.
+      </p>
+      <p>
+        <strong>Fragilidades:</strong> Foco de pesquisa recente pulverizado em outras culturas que não a citricultura
+        base.
+      </p>
+      <p>
+        <strong>Leitura Executiva:</strong> Um difusor de tecnologia com grande poder acadêmico e abertura de mercado.
+        Ótimo perfil se o projeto envolver múltiplas fruteiras.
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/eHG1UKxS" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        4. Paula Almeida Nascimento <span class="badge badge-top10">Top 10</span>
+        <span class="badge badge-shortlist-main">Shortlist principal</span>
+      </h3>
+      <p><span class="nf-badge nf-green">NF: 8.48</span></p>
+      <p>
+        <strong>Resumo:</strong> Agrônoma (2008), PhD em Fitotecnia (UFLA). Profundo trabalho sobre compatibilidade de
+        mudas cítricas via citometria de fluxo. Experiência extensiva com pitaia e publicações aplicadas em revistas de
+        transferência de tecnologia no agro.
+      </p>
+      <p>
+        <strong>Forças:</strong> Foco preciso em qualidade/anatomia de mudas de citros; alta produtividade em extensão
+        escrita.
+      </p>
+      <p><strong>Fragilidades:</strong> Atuação recente mais orientada à academia/editorial.</p>
+      <p>
+        <strong>Leitura Executiva:</strong> Excelente candidata para P&amp;D de viveiros ou garantia de qualidade
+        agronômica, com a vantagem de saber traduzir pesquisa para o produtor.
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/2MnMK5t0" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        5. Samanta Siqueira de Campos <span class="badge badge-top10">Top 10</span>
+        <span class="badge badge-shortlist-main">Shortlist principal</span>
+      </h3>
+      <p><span class="nf-badge nf-green">NF: 7.80</span></p>
+      <p>
+        <strong>Resumo:</strong> Agronomia UFRGS (2011), PhD em Fitotecnia (2018). Bolsista Epagri. Histórico forte em
+        melhoramento e biotecnologia de porta-enxertos de citros, além de atuar com múltiplas outras espécies (caqui,
+        butiá, maracujá). Atuou em laboratório privado fitossanitário.
+      </p>
+      <p>
+        <strong>Forças:</strong> Background robusto em biotecnologia genética aplicada a citros; perfil prático em
+        experimentação.
+      </p>
+      <p><strong>Fragilidades:</strong> Falta de experiência internacional e base alocada no Sul.</p>
+      <p>
+        <strong>Leitura Executiva:</strong> Sólida opção se o escopo da vaga for voltado a patologia e porta-enxertos
+        resilientes no campo.
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/m400w4DF" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        6. Taís Altmann <span class="badge badge-top10">Top 10</span>
+        <span class="badge badge-shortlist-main">Shortlist principal</span>
+      </h3>
+      <p><span class="nf-badge nf-green">NF: 7.70</span></p>
+      <p>
+        <strong>Resumo:</strong> Agrônoma UFRGS (2014), PhD Fitotecnia com sanduíche no IVIA/Espanha (2021).
+        Coordenadora de pesquisa na Tecnoplanta. Tese focada em propagação de porta-enxertos de citros.
+      </p>
+      <p>
+        <strong>Forças:</strong> Fisiologia de citros no mais alto nível (IVIA), gestão de P&amp;D privado, vivência
+        internacional.
+      </p>
+      <p>
+        <strong>Fragilidades:</strong> Trajetória enraizada no Rio Grande do Sul, afetando proximidade geográfica a SP.
+      </p>
+      <p>
+        <strong>Leitura Executiva:</strong> Forte ponte entre ciência pura de citros e a iniciativa privada. A validade
+        da relocação deve ser testada.
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/4yVoDkph" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        7. Luanna Fernandes Pereira <span class="badge badge-top10">Top 10</span>
+        <span class="badge badge-shortlist-amp">Shortlist ampliado</span>
+        <span class="badge badge-jovem">Jovem destaque</span>
+      </h3>
+      <p><span class="nf-badge nf-green">NF: 7.45</span></p>
+      <p>
+        <strong>Resumo:</strong> Agrônoma (2020), recém-Doutora em Fitotecnia pela UFV (2025). Excepcional produção em
+        fisiologia de maracujá e café. Citros presente em docência e bancas.
+      </p>
+      <p>
+        <strong>Forças:</strong> Juventude com peso de doutorado (UFV); alta produtividade científica em fruteiras
+        perenes.
+      </p>
+      <p><strong>Fragilidades:</strong> Sem histórico privado e sem imersão profunda prática em citros.</p>
+      <p>
+        <strong>Leitura Executiva:</strong> Potencial talento a ser moldado corporativamente para a citricultura
+        paulista/mineira, se houver margem para curva de aprendizado.
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/Tk4HYYkS" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        8. Renata Koyama <span class="badge badge-top10">Top 10</span>
+        <span class="badge badge-shortlist-amp">Shortlist ampliado</span>
+      </h3>
+      <p><span class="nf-badge nf-green">NF: 7.20</span></p>
+      <p>
+        <strong>Resumo:</strong> Agrônoma UFPR (2010), PhD UEL/UC Davis, atualmente no IDR-Paraná. Viticultura, mirtilo,
+        fisiologia aplicada.
+      </p>
+      <p><strong>Forças:</strong> Excelência formativa (UC Davis), inserção regional tática (PR).</p>
+      <p><strong>Fragilidades:</strong> Zero aderência a citros em sua trajetória.</p>
+      <p>
+        <strong>Leitura Executiva:</strong> Excelente fisiologista vegetal. A contratação dependerá da flexibilidade do
+        escopo (ex: atuar na fisiologia do estresse em geral).
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/MuuOxwp9" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        9. Cristhian Leonardo Fenili <span class="badge badge-top10">Top 10</span>
+        <span class="badge badge-shortlist-amp">Shortlist ampliado</span>
+        <span class="badge badge-jovem">Jovem destaque</span>
+      </h3>
+      <p><span class="nf-badge nf-amber">NF: 6.65</span></p>
+      <p>
+        <strong>Resumo:</strong> Agrônomo (2016), PhD Produção Vegetal UDESC. Super-especialista em fisiologia de frutas
+        de clima temperado (maçã, ameixa, pera).
+      </p>
+      <p><strong>Forças:</strong> Altíssima produtividade fitotécnica e idade competitiva para o perfil.</p>
+      <p><strong>Fragilidades:</strong> Isolamento no nicho de clima temperado sem citros.</p>
+      <p>
+        <strong>Leitura Executiva:</strong> Domínio indiscutível de pomares, mas sem aderência específica a cultura alvo
+        (citros).
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/DMrmao44" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <div class="profile-card">
+      <h3>
+        10. Lucas De Ross Marchioretto <span class="badge badge-top10">Top 10</span>
+        <span class="badge badge-shortlist-amp">Shortlist ampliado</span>
+        <span class="badge badge-jovem">Jovem destaque</span>
+      </h3>
+      <p><span class="nf-badge nf-amber">NF: 6.50</span></p>
+      <p>
+        <strong>Resumo:</strong> Agrônomo (2015), PhD UFRGS. Bolsista na Embrapa. Combina fruticultura de clima
+        temperado com agricultura digital (visão computacional, IA).
+      </p>
+      <p>
+        <strong>Forças:</strong> Habilidades ímpares (IA, sensores aplicados a frutas) e internacionalização (Canadá).
+      </p>
+      <p><strong>Fragilidades:</strong> Descolado geograficamente e tematicamente de citros.</p>
+      <p>
+        <strong>Leitura Executiva:</strong> O perfil inovador (AgTech). Pode agregar imenso valor num time
+        multidisciplinar, caso o déficit na cultura base seja compensado internamente.
+      </p>
+      <p>Fonte: <a href="https://www.genspark.ai/api/files/s/8tIE3TLL" target="_blank">Acessar Lattes</a></p>
+    </div>
+
+    <h3>11º ao 20º (Visão Compacta)</h3>
+
+    <div class="profile-compact">
+      <h4>
+        11. Elias Ariel de Moura (<span class="nf-badge nf-amber" style="padding: 2px 5px; font-size: 0.8em">5.95</span>)
+      </h4>
+      <p>
+        Agrônomo (2015), Doutor e Pós-doc com foco em frutas tropicais na Amazônia/RN. Passagem pela Univ. of Florida.
+        Distante de SP e de operação cítrica em grande escala.
+        <a href="https://www.genspark.ai/api/files/s/eprlTWo5" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>
+        12. Graziela Goulart Tártari (<span class="nf-badge nf-amber" style="padding: 2px 5px; font-size: 0.8em">5.95</span>) <span class="badge badge-jovem">Jovem</span>
+      </h4>
+      <p>
+        Agrônoma (2019), Doutora em Fitotecnia (UFRGS). Ótimo desempenho em maracujá (mudas, nutrição). Zero citros,
+        perfil muito focado no Sul (SC/RS).
+        <a href="https://www.genspark.ai/api/files/s/pKK3Aq1C" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>
+        13. Michel Aldrighi Gonçalves (<span class="nf-badge nf-amber" style="padding: 2px 5px; font-size: 0.8em">5.90</span>)
+      </h4>
+      <p>
+        Agrônomo (2009), PhD. Forte atuação em prefeitura/gestão pública no RS e fruteiras variadas. Alguma pesquisa
+        acadêmica tangencial com citros, mas base longe.
+        <a href="https://www.genspark.ai/api/files/s/oZOnnISa" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>
+        14. Fabrício Carlotto Ribeiro (<span class="nf-badge nf-amber" style="padding: 2px 5px; font-size: 0.8em">5.75</span>)
+      </h4>
+      <p>
+        Agrônomo (2007), PhD. Referência em olivicultura com consultoria privada consolidada. Forte em extensão.
+        Descolado da citricultura e radicado no Sul.
+        <a href="https://www.genspark.ai/api/files/s/6RQGkdU3" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>
+        15. João Claudio Vilvert (<span class="nf-badge nf-amber" style="padding: 2px 5px; font-size: 0.8em">5.55</span>) <span class="badge badge-jovem">Jovem</span>
+      </h4>
+      <p>
+        Agrônomo (2018), Doutor. Ótimo perfil de IA, estatística e pós-colheita tropical na Embrapa Semiárido. Zero
+        citros e distante geograficamente.
+        <a href="https://www.genspark.ai/api/files/s/t28XwExW" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>
+        16. Tiago da Silveira Camelatto (<span class="nf-badge nf-orange" style="padding: 2px 5px; font-size: 0.8em">5.05</span>)
+      </h4>
+      <p>
+        Agrônomo (2005), Doutor. Técnico de viveiro de mudas frutíferas no RS. Perfil prático e ecológico, mas
+        distanciado da citricultura comercial base.
+        <a href="https://www.genspark.ai/api/files/s/l3WKkxSA" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>
+        17. Matheus de Andrade Destro (<span class="nf-badge nf-orange" style="padding: 2px 5px; font-size: 0.8em">4.85</span>) <span class="badge badge-jovem">Jovem</span>
+      </h4>
+      <p>
+        Agrônomo (2021). Mestrando. Excelente atuante em orgânicos, extensão e berries no DF. Nível de formação e escopo
+        de cultura abaixo do ideal para citros.
+        <a href="https://www.genspark.ai/api/files/s/7gVuOmRJ" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>
+        18. Luís Gustavo de Souza e Souza (<span class="nf-badge nf-orange" style="padding: 2px 5px; font-size: 0.8em">4.70</span>)
+      </h4>
+      <p>
+        Agrônomo (2015), Doutor. Docente IFAC, focado em frutas amazônicas. Fora do eixo geográfico e ausência de
+        operação privada/citros. <a href="https://www.genspark.ai/api/files/s/lqbWR5y7" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>
+        19. Vinicius Miranda de Souza (<span class="nf-badge nf-red" style="padding: 2px 5px; font-size: 0.8em">3.90</span>)
+      </h4>
+      <p>
+        Agrônomo (2006), Doutor. Pesquisador Embrapa em Roraima. Fitotecnia consistente, mas sem citros e severamente
+        distanciado do núcleo alvo. <a href="https://www.genspark.ai/api/files/s/VY4bibBt" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <div class="profile-compact">
+      <h4>20. Jamayra Araújo (<span class="nf-badge nf-red" style="padding: 2px 5px; font-size: 0.8em">3.48</span>)</h4>
+      <p>
+        Eng. Florestal (2013), Doutora. Servidora do IBAMA no Acre. Experiência mais florestal e de licenciamento
+        ambiental do que em pomares de fruta/citros.
+        <a href="https://www.genspark.ai/api/files/s/pG8Q6Ux9" target="_blank">[Lattes]</a>
+      </p>
+    </div>
+
+    <hr>
+
+    
+    <h2>9. Riscos Metodológicos e Limites da Análise</h2>
+    <ul>
+      <li>
+        <strong>Base Autodeclaratória:</strong> A avaliação pauta-se nos dados declarados na Plataforma Lattes, podendo
+        não refletir experiências não documentadas formalmente ou habilidades socioemocionais (soft skills).
+      </li>
+      <li>
+        <strong>Distorção Acadêmica:</strong> Alguns currículos com alta nota em Formação Científica
+        (doutorados/produção de artigos) podem possuir menor aptidão para a agilidade exigida pela rotina corporativa e
+        operações comerciais.
+      </li>
+      <li>
+        <strong>Mobilidade Não Aferida:</strong> As notas de Proximidade (PROX) penalizam geograficamente profissionais
+        distantes (Norte, Sul, Nordeste), embora não seja possível saber de antemão a real viabilidade de relocação do
+        candidato para SP.
+      </li>
+    </ul>
+
+    <hr>
+
+    
+    <h2>10. Próximos Passos</h2>
+    <ol>
+      <li>
+        Validação desta leitura e da <strong>Shortlist Principal</strong> (6 primeiros nomes) pela Diretoria/Gerência
+        Contratante.
+      </li>
+      <li>
+        Acionamento do RH para sondagem de interesse, pretensão salarial e disponibilidade de relocação (se for o caso).
+      </li>
+      <li>
+        Agendamento das <strong>entrevistas com foco técnico e cultural</strong>, aplicando as recomendações elencadas
+        na Caixa Gerencial.
+      </li>
+      <li>
+        Se necessário oxigenar a base técnica, integrar candidatos do <strong>Shortlist Ampliado</strong> na segunda
+        fase de sabatinas.
+      </li>
+    </ol>
+
+    <hr>
+
+    
+    <h2>11. Referências / Fontes de Consulta</h2>
+    <p>
+      Os resumos, pontuações e formulações estruturais baseiam-se na extração de dados e URL informadas nesta instância
+      (processo documental: <i>https://www.genspark.ai/api/files/s/...</i>). A consolidação ocorreu em 04 de maio de
+      2026. Somente os 20 perfis anexados compõem a matriz base desta etapa analítica.
+    </p>
+  
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+</div><div class="tab-panel" id="tab-content-perenes" style="display:none">
+
+    
+    <div class="cover-page">
+      <div class="cover-title">Relatório Técnico-Gerencial de Avaliação de Candidatos</div>
+      <div class="cover-subtitle">
+        Lote Complementar de Currículos<br><br>Análise comparativa de 5 perfis com base em critérios ponderados para
+        aderência à vaga com foco em citricultura e frutíferas/perenes
+      </div>
+
+      <div class="cover-footer">
+        <p><strong>Documento Confidencial</strong></p>
+        <p>Gerado para deliberação executiva e seleção técnica</p>
+        <p>Data de Emissão: Outubro/2023</p>
+      </div>
+    </div>
+
+    
+    <h2>1. Sumário Executivo</h2>
+    <p>
+      Este relatório apresenta a avaliação técnica e o ranqueamento de um lote complementar contendo 5 currículos. A
+      metodologia utiliza critérios com pesos pré-definidos para identificar o nível de aderência ao perfil exigido
+      (foco em Citricultura, Frutíferas/Perenes e base científica robusta próxima a São Paulo).
+    </p>
+
+    <p>
+      <strong>Leitura Gerencial Obrigatória:</strong> Destaca-se que este lote possui
+      <strong>apenas 1 perfil com aderência alta</strong> (João Paulo Marin Sebim), impulsionado por uma combinação de
+      juventude acadêmica, proximidade geográfica total, excelente formação (ESALQ/USP) e forte experiência em perenes.
+      Contudo, persiste a lacuna em citricultura direta. Os demais perfis apresentam contribuições técnicas válidas em
+      fisiologia ou gestão, mas possuem aderência média a baixa devido ao distanciamento geográfico, foco
+      florestal/norte ou ausência de vivência na cultura-alvo.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-title">Melhor Aderência Geral</span>
+        <span class="card-content"><strong>João Paulo Marin Sebim (Nota 8,03)</strong>. Único candidato da faixa "Alta", o
+          <strong>Top 1</strong> do lote. Combina base de excelência (ESALQ), proximidade a SP e foco em culturas
+          perenes.</span>
+      </div>
+      <div class="card">
+        <span class="card-title">Principal Lacuna do Lote</span>
+        <span class="card-content"><strong>Experiência direta em Citricultura.</strong> Nenhum dos 5 perfis avaliados possui vivência primária e
+          aprofundada em citros, sendo esta a principal fragilidade técnica do grupo.</span>
+      </div>
+      <div class="card">
+        <span class="card-title">Perfil Mais Jovem/Atual</span>
+        <span class="card-content"><strong>João Paulo Marin Sebim</strong> (Graduação em 2021) e <strong>Núbia Pinto Bravin</strong> (Graduação
+          em 2018). Ambos garantem a nota máxima no critério de formação recente.</span>
+      </div>
+      <div class="card">
+        <span class="card-title">Principal Risco Metodológico</span>
+        <span class="card-content"><strong>Viés acadêmico e geográfico.</strong> A análise via Currículo Lattes restringe a leitura de "soft
+          skills". Perfis bem pontuados requerem validação prática e de perfil corporativo via entrevista.</span>
+      </div>
+    </div>
+
+    
+    <h2>2. Objetivo e Escopo</h2>
+    <p>
+      O objetivo deste documento é aplicar um modelo de <em>scoring</em> parametrizado sobre 5 currículos
+      recém-anexados. O escopo limita-se à extração estruturada de dados da plataforma Lattes, traduzindo trajetórias
+      acadêmicas e profissionais em notas objetivas de 0 a 10 para identificar os candidatos mais aderentes a posições
+      técnicas em P&amp;D/Fitotecnia no setor citrícola e de perenes.
+    </p>
+
+    
+    <h2>3. Metodologia e Critérios</h2>
+    <p>
+      Cada perfil foi submetido a uma avaliação de aderência dividida em seis dimensões, compondo a Nota Final (NF)
+      mediante a seguinte fórmula ponderada:
+    </p>
+    <p style="text-align: center; font-weight: bold; background-color: #f4f4f4; padding: 10px; border: 1px solid #ccc">
+      NF = (CIT × 0,20) + (PER × 0,20) + (PROX × 0,25) + (FORM × 0,15) + (MULTI × 0,15) + (GRAD × 0,05)
+    </p>
+
+    <ul>
+      <li><strong>CIT (20%):</strong> Experiência em Citricultura.</li>
+      <li><strong>PER (20%):</strong> Experiência em outras Frutíferas/Perenes.</li>
+      <li><strong>PROX (25%):</strong> Proximidade com São Paulo ou estados vizinhos (maior peso estratégico).</li>
+      <li><strong>FORM (15%):</strong> Formação e produção científica em Fitotecnia, Fisiologia ou Melhoramento.</li>
+      <li><strong>MULTI (15%):</strong> Experiência multidisciplinar, iniciativa privada, internacional e TT.</li>
+      <li><strong>GRAD (5%):</strong> Graduação concluída após 2015 (10 pts ≥ 2016; 5 pts = 2015; 0 pts ≤ 2014).</li>
+    </ul>
+
+    <h3>Faixas de Aderência e Escala Visual</h3>
+    <p>As notas finais foram classificadas nas seguintes faixas e cores (Semáforo Executivo):</p>
+    <ul style="list-style-type: none; padding-left: 0">
+      <li>
+        <span class="legend-box nf-verde-escuro"></span> <strong>8,50 a 10,00:</strong> Excepcional (Verde Escuro) -
+        <em>Faixa Alta</em>
+      </li>
+      <li>
+        <span class="legend-box nf-verde"></span> <strong>7,00 a 8,49:</strong> Excelente (Verde) - <em>Faixa Alta</em>
+      </li>
+      <li>
+        <span class="legend-box nf-ambar"></span> <strong>5,50 a 6,99:</strong> Bom (Âmbar/Amarelo) -
+        <em>Faixa Média</em>
+      </li>
+      <li>
+        <span class="legend-box nf-laranja"></span> <strong>4,00 a 5,49:</strong> Regular (Laranja) -
+        <em>Faixa Média</em>
+      </li>
+      <li>
+        <span class="legend-box nf-vermelho"></span> <strong>Abaixo de 4,00:</strong> Insuficiente (Vermelho) -
+        <em>Faixa Baixa</em>
+      </li>
+    </ul>
+
+    
+    <h2 class="page-break">4. Ranking Geral dos Candidatos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th width="5%">Rank</th>
+          <th width="20%">Candidato</th>
+          <th width="6%">CIT</th>
+          <th width="6%">PER</th>
+          <th width="6%">PROX</th>
+          <th width="6%">FORM</th>
+          <th width="7%">MULTI</th>
+          <th width="6%">GRAD</th>
+          <th width="8%">Nota Final</th>
+          <th width="8%">Faixa</th>
+          <th width="22%">Observação Executiva</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1º</strong></td>
+          <td class="text-left"><strong>João Paulo Marin Sebim</strong></td>
+          <td>2,0</td>
+          <td>10,0</td>
+          <td>10,0</td>
+          <td>9,0</td>
+          <td>8,5</td>
+          <td>10,0</td>
+          <td class="nf-verde">8,03</td>
+          <td>Alta</td>
+          <td class="text-left">Top 1, jovem, ESALQ, forte em perenes.</td>
+        </tr>
+        <tr>
+          <td><strong>2º</strong></td>
+          <td class="text-left">Larissa F. Bento de Araújo</td>
+          <td>0,0</td>
+          <td>9,0</td>
+          <td>4,0</td>
+          <td>10,0</td>
+          <td>6,0</td>
+          <td>0,0</td>
+          <td class="nf-laranja">5,20</td>
+          <td>Média</td>
+          <td class="text-left">Alta ciência em fisiologia, mas longe de SP/Citros.</td>
+        </tr>
+        <tr>
+          <td><strong>3º</strong></td>
+          <td class="text-left">Núbia Pinto Bravin</td>
+          <td>0,0</td>
+          <td>9,0</td>
+          <td>2,0</td>
+          <td>10,0</td>
+          <td>4,0</td>
+          <td>10,0</td>
+          <td class="nf-laranja">4,90</td>
+          <td>Média</td>
+          <td class="text-left">Jovem doutora, base no Norte, sem citros.</td>
+        </tr>
+        <tr>
+          <td><strong>4º</strong></td>
+          <td class="text-left">Noara Modesto Pimentel</td>
+          <td>0,0</td>
+          <td>8,0</td>
+          <td>4,0</td>
+          <td>6,0</td>
+          <td>9,0</td>
+          <td>0,0</td>
+          <td class="nf-laranja">4,85</td>
+          <td>Média</td>
+          <td class="text-left">Perfil florestal, forte em TT e extensão.</td>
+        </tr>
+        <tr>
+          <td><strong>5º</strong></td>
+          <td class="text-left">Cleiton dos Santos Gama</td>
+          <td>0,0</td>
+          <td>4,0</td>
+          <td>0,0</td>
+          <td>3,0</td>
+          <td>5,0</td>
+          <td>0,0</td>
+          <td class="nf-vermelho">2,00</td>
+          <td>Baixa</td>
+          <td class="text-left">Foco público e geoprocessamento, fora do escopo.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+    <h2>5. Análise Executiva por Faixa de Aderência</h2>
+    <p>
+      O lote analisado apresenta uma distribuição bastante polarizada. É fundamental deixar claro que
+      <strong>só há um nome com aderência alta (Nota ≥ 7,0)</strong> e nenhum outro candidato ultrapassou a marca de
+      5,50.
+    </p>
+    <ul>
+      <li>
+        <strong>Faixa Alta (1 candidato):</strong> O candidato <em>João Paulo Marin Sebim</em> se isola na liderança.
+        Embora tenha pontuação baixa em citricultura direta, compensa massivamente gabaritando os critérios geográficos
+        (Piracicaba/SP), perenes e juventude acadêmica.
+      </li>
+      <li>
+        <strong>Faixa Média (3 candidatos):</strong> <em>Larissa, Núbia e Noara</em> agrupam-se na faixa Laranja (4,85 a
+        5,20). São perfis com doutorado ou viés técnico robusto, mas que perdem tração rapidamente devido à atuação
+        remota (Norte/Centro-Oeste), ausência de fitotecnia de citros e, em alguns casos, graduações mais antigas.
+      </li>
+      <li>
+        <strong>Faixa Baixa (1 candidato):</strong> <em>Cleiton</em> encontra-se fora do escopo técnico agronômico
+        buscado (nota 2,00), com foco em geoprocessamento na Amazônia.
+      </li>
+    </ul>
+
+    
+    <h2>6. Shortlist Recomendada</h2>
+    <p>Com base na ponderação matemática e análise qualitativa, as recomendações para as próximas fases são:</p>
+    <div style="border-left: 4px solid #1a365d; padding-left: 15px; margin-bottom: 20px">
+      <p>
+        <span class="badge badge-shortlist">Shortlist Principal</span><br>
+        <strong>João Paulo Marin Sebim</strong> — Único perfil que atende aos requisitos primários de localização,
+        formação de ponta, experiência perene e contemporaneidade.
+      </p>
+
+      <p>
+        <span class="badge badge-ampliado">Shortlist Ampliado</span><br>
+        <strong>Larissa Fatarelli Bento de Araújo</strong> e <strong>Núbia Pinto Bravin</strong> — Recomendadas apenas
+        como <em>backup</em>, caso haja flexibilidade total de realocação geográfica e tolerância à curva de aprendizado
+        em citros, dado o alto rigor científico de ambas em fisiologia vegetal.
+      </p>
+    </div>
+
+    
+    <h2 class="page-break">7. Perfis Individuais</h2>
+
+    <h3>Top 1: João Paulo Marin Sebim</h3>
+    <p>
+      <span class="badge badge-top1">Top 1</span> <span class="badge badge-shortlist">Shortlist Principal</span>
+      <span class="badge" style="background-color: #2e7d32; color: white">Nota: 8,03</span>
+    </p>
+    <p>
+      <strong>Resumo:</strong> Engenheiro Agrônomo (UFAC, 2021), Mestre em Produção Vegetal (UFAC, 2023), doutorando em
+      Fitotecnia na ESALQ/USP desde 2023. Atua em Piracicaba/SP, orientador no SolloAgro e redator técnico no
+      Agroadvance. Foco forte em café, banana, açaí, maracujá, solos, nutrição mineral e fisiologia; citros aparecem
+      apenas de forma indireta em projeto macro de fruticultura na Amazônia. Bom perfil multidisciplinar com consultoria
+      e comunicação técnica.
+    </p>
+    <ul>
+      <li>
+        <strong>Forças:</strong> Proximidade total com SP, formação em instituição de excelência (ESALQ), perfil jovem
+        atualizado, excelente comunicação técnica e forte vivência em culturas perenes.
+      </li>
+      <li>
+        <strong>Fragilidades:</strong> Citricultura ainda é um tema indireto/periférico em sua trajetória prática.
+      </li>
+      <li>
+        <strong>Fonte Lattes:</strong>
+        <a href="https://www.genspark.ai/api/files/s/QC30BJm2" target="_blank">Acessar Documento</a>
+      </li>
+    </ul>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0">
+
+    <h3>Top 2: Larissa Fatarelli Bento de Araújo</h3>
+    <p>
+      <span class="badge badge-ampliado">Shortlist Ampliado</span>
+      <span class="badge" style="background-color: #e65100; color: white">Nota: 5,20</span>
+    </p>
+    <p>
+      <strong>Resumo:</strong> Agrônoma (UNEMAT, 2008), Mestre em Agricultura Tropical (UFMT, 2011), Doutora em
+      Agronomia (UFGD, 2016), múltiplos pós-doutorados (UNIR/Embrapa/FAPERO). Forte em fisiologia vegetal, cafeeiro (<em>Coffea canephora</em>), jardins clonais, estresse hídrico e espécies nativas como gabiroba e marmelo-do-cerrado. Experiência relevante
+      em docência, gestão de fazenda experimental e comunicados técnicos, mas sem citricultura.
+    </p>
+    <ul>
+      <li>
+        <strong>Forças:</strong> Altíssimo nível científico e forte base em fisiologia de plantas perenes (estresse
+        hídrico).
+      </li>
+      <li>
+        <strong>Fragilidades:</strong> Ausência de projetos com citros, falta de experiência relevante no setor
+        corporativo multinacional/privado e geografia atual pouco aderente.
+      </li>
+      <li>
+        <strong>Fonte Lattes:</strong>
+        <a href="https://www.genspark.ai/api/files/s/yd6p0Uxi" target="_blank">Acessar Documento</a>
+      </li>
+    </ul>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0">
+
+    <h3>Top 3: Núbia Pinto Bravin</h3>
+    <p>
+      <span class="badge badge-ampliado">Shortlist Ampliado</span>
+      <span class="badge" style="background-color: #e65100; color: white">Nota: 4,90</span>
+    </p>
+    <p>
+      <strong>Resumo:</strong> Agrônoma (UNIR, 2018), Mestre em Fitotecnia/UFV (2021), Doutora em Produção Vegetal/UFAC
+      (2025). Forte em fisiologia vegetal e cafeicultura, com experiência em café canéfora, cafés especiais, cupuaçu,
+      maracujá, goiabeira e cacau. Atua como técnica em agropecuária na UFAC. Sem experiência em citricultura, com
+      passagem acadêmica por MG, mas trajetória principal no Norte.
+    </p>
+    <ul>
+      <li>
+        <strong>Forças:</strong> Jovem doutora (Graduação em 2018), boa formação fitotécnica e fisiológica, experiência
+        comprovada em culturas perenes tropicais.
+      </li>
+      <li>
+        <strong>Fragilidades:</strong> Zero experiência em citros, baixíssima proximidade geográfica (atua no Acre) e
+        escassa vivência na iniciativa privada.
+      </li>
+      <li>
+        <strong>Fonte Lattes:</strong>
+        <a href="https://www.genspark.ai/api/files/s/dJMl9vbP" target="_blank">Acessar Documento</a>
+      </li>
+    </ul>
+
+    
+    <div class="compact-profile">
+      <strong>4º Lugar | Noara Modesto Pimentel | <span style="color: #e65100">Nota 4,85</span></strong><br>
+      Engenheira Florestal (UNESP, 2000), Dra. UnB. Foco em produtos não madeireiros, SAFs, cacau, açaí,
+      empreendedorismo social. Atua no DF, PE, BA. Perfil socioambiental forte em consultoria e transferência de
+      tecnologia, porém sem aderência técnica direta à citricultura ou à fitotecnia comercial clássica exigida pela
+      vaga. <br>
+      <em>Fonte: <a href="https://www.genspark.ai/api/files/s/SEEU5bk5" target="_blank">Acessar Documento</a></em>
+    </div>
+
+    <div class="compact-profile">
+      <strong>5º Lugar | Cleiton dos Santos Gama | <span style="color: #b71c1c">Nota 2,00</span></strong><br>
+      Eng. Florestal e Geógrafo (UFAM, 2019). Atua na SUFRAMA. Especialista em geoprocessamento, monitoramento ambiental
+      e regularização fundiária. Perfil estritamente técnico-administrativo público. Nenhuma aderência a citricultura,
+      fisiologia vegetal ou fruticultura comercial. <br>
+      <em>Fonte: <a href="https://www.genspark.ai/api/files/s/WLfkfPCm" target="_blank">Acessar Documento</a></em>
+    </div>
+
+    
+    <h2>8. Riscos Metodológicos e Limites da Análise</h2>
+    <p>
+      A metodologia baseia-se exclusivamente no Currículo Lattes, um repositório voltado primariamente para a vida
+      acadêmica. Como consequência, a análise apresenta as seguintes limitações:
+    </p>
+    <ul>
+      <li>
+        <strong>Invisibilidade de Competências Comportamentais ("Soft Skills"):</strong> O Lattes não reflete
+        inteligência emocional, adaptabilidade corporativa, liderança ou <em>fit cultural</em> com empresas privadas.
+      </li>
+      <li>
+        <strong>Omissão de Projetos Privados não publicáveis:</strong> Pesquisadores podem ter atuado em projetos
+        corporativos sigilosos de citricultura que não são registrados no Lattes por questões de confidencialidade
+        (NDAs).
+      </li>
+      <li>
+        <strong>Rigor das Notas vs. Realidade Prática:</strong> Candidatos muito acadêmicos pontuam alto em "Formação",
+        mas sua capacidade real de implementar manejo em larga escala no campo só pode ser testada em painéis técnicos
+        práticos.
+      </li>
+    </ul>
+
+    
+    <h2>9. Próximos Passos</h2>
+    <ol>
+      <li>
+        Acionar o candidato do <strong>Shortlist Principal</strong> (João Paulo Marin Sebim) para uma primeira rodada de
+        entrevistas, visando confirmar interesse, disponibilidade em atuar 100% com citros e perfil comportamental.
+      </li>
+      <li>
+        Avaliar, internamente com o requisitante da vaga, a disposição para financiar realocações ou absorver perfis sem
+        citricultura prévia. Caso positivo, acionar o <strong>Shortlist Ampliado</strong>.
+      </li>
+      <li>
+        Conduzir <em>background check</em> e validação das proficiências indicadas nos currículos durante a etapa de
+        entrevista técnica.
+      </li>
+    </ol>
+
+    
+    <h2>10. Referências e Fontes</h2>
+    <ul>
+      <li>
+        Sebim, João Paulo Marin. Lattes extrato. Disponível em:
+        <a href="https://www.genspark.ai/api/files/s/QC30BJm2" target="_blank">https://www.genspark.ai/api/files/s/QC30BJm2</a>
+      </li>
+      <li>
+        Araújo, Larissa Fatarelli Bento de. Lattes extrato. Disponível em:
+        <a href="https://www.genspark.ai/api/files/s/yd6p0Uxi" target="_blank">https://www.genspark.ai/api/files/s/yd6p0Uxi</a>
+      </li>
+      <li>
+        Bravin, Núbia Pinto. Lattes extrato. Disponível em:
+        <a href="https://www.genspark.ai/api/files/s/dJMl9vbP" target="_blank">https://www.genspark.ai/api/files/s/dJMl9vbP</a>
+      </li>
+      <li>
+        Pimentel, Noara Modesto. Lattes extrato. Disponível em:
+        <a href="https://www.genspark.ai/api/files/s/SEEU5bk5" target="_blank">https://www.genspark.ai/api/files/s/SEEU5bk5</a>
+      </li>
+      <li>
+        Gama, Cleiton dos Santos. Lattes extrato. Disponível em:
+        <a href="https://www.genspark.ai/api/files/s/WLfkfPCm" target="_blank">https://www.genspark.ai/api/files/s/WLfkfPCm</a>
+      </li>
+    </ul>
+
+    
+    <h2 class="page-break">11. Como Interpretar Este Ranking</h2>
+    <p>
+      Esta análise de ranqueamento tem natureza prescritiva focada em <strong>aderência relativa</strong> e não em
+      competência absoluta. Uma nota baixa não desqualifica o profissional em sua essência acadêmica ou agronômica, mas
+      aponta um desalinhamento com os <strong>pesos específicos</strong> exigidos para esta vaga em particular (e.g.,
+      base no Sudeste, citricultura, viés de transição recente da graduação).
+    </p>
+    <p>
+      A nota serve como ferramenta de <strong>triagem gerencial</strong> e otimização de tempo. Ela
+      <em>não substitui</em> a entrevista estruturada com o gestor da área, a checagem de disponibilidade, o alinhamento
+      de expectativas salariais, a averiguação de aderência cultural à empresa e a devida validação documental (diplomas
+      e certificações).
+    </p>
+
+    <div style="text-align: center; margin-top: 50px; font-size: 10pt; color: #777">
+      <p>— Fim do Relatório Executivo —</p>
+    </div>
+  
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+</div><div class="tab-panel" id="tab-content-prod_vegetal" style="display:none">
+
+
+<h1>Relatório Técnico de Avaliação de Candidatos — Pesquisador em Citricultura</h1>
+<div class="subtitle">Análise Complementar — Lote de 45 Novos Currículos Lattes</div>
+<div class="cover-meta">Data de Emissão: Maio de 2026 | Versão: 2.0 — Lote Complementar 45 Currículos</div>
+
+<h2>1. Sumário Executivo</h2>
+<div class="exec-summary-grid">
+  <div class="exec-summary-row">
+    <div class="exec-card" style="border-right: none; border-bottom: none;">
+      <h4>Melhor Aderência Geral</h4>
+      <p>A candidata <strong>Camilla de Andrade Pacheco</strong> (NF 9,13) apresentou o perfil mais aderente, combinando expertise direta em citros, experiência no setor privado (Citrosuco) e forte atuação no eixo SP/PR.</p>
+    </div>
+    <div class="exec-card" style="border-bottom: none;">
+      <h4>Melhor Combinação Juventude + SP</h4>
+      <p>Os candidatos <strong>Rafael Kupper Moretto</strong> e <strong>João Paulo Marin Sebim</strong> destacam-se como perfis mais jovens (graduação pós-2015), já inseridos em centros de excelência em São Paulo (IAC e ESALQ).</p>
+    </div>
+  </div>
+  <div class="exec-summary-row">
+    <div class="exec-card" style="border-right: none;">
+      <h4>Principais Riscos</h4>
+      <p>Aproximadamente <strong>71% da amostra (32 de 45 candidatos)</strong> não possui experiência direta na cultura de citros. Há também forte concentração regional fora do eixo produtivo paulista.</p>
+    </div>
+    <div class="exec-card">
+      <h4>Aderência da Amostra</h4>
+      <p><span class="highlight-green">13 candidatos</span> apresentam Aderência Alta (NF ≥ 7,0).<br>
+         <span class="highlight-gold">32 candidatos</span> apresentam Aderência Média (NF entre 4,0 e 6,99).<br>
+         Nenhum candidato classificou-se em Aderência Baixa.</p>
+    </div>
+  </div>
+</div>
+
+<h2>2. Objetivo e Escopo</h2>
+<p>Este relatório técnico tem como objetivo apresentar a avaliação estruturada e o ranqueamento gerencial de 45 novos currículos (plataforma Lattes) submetidos ao processo seletivo para a posição de Pesquisador em Citricultura. A análise foca em atributos de aderência técnica, geográfica e de maturidade acadêmica/profissional.</p>
+
+<h2>3. Metodologia e Critérios</h2>
+<p>A pontuação final (NF) é calculada na escala de 0 a 10, aplicando-se pesos específicos a seis critérios estratégicos para a posição. A fórmula utilizada é: <strong>NF = 0,20*CIT + 0,20*PER + 0,25*PROX + 0,15*FORM + 0,15*MULTI + 0,05*GRAD</strong>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="text-left" style="width: 70%;">Critério Analítico</th>
+      <th>Peso</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="text-left"><strong>CIT:</strong> Experiência em Citricultura
+        <div class="weight-bar-container"><div class="weight-bar" style="width: 20%; background-color: #1a3a5c;"></div></div>
+      </td>
+      <td>20%</td>
+    </tr>
+    <tr>
+      <td class="text-left"><strong>PER:</strong> Experiência em outras Frutíferas/Perenes
+        <div class="weight-bar-container"><div class="weight-bar" style="width: 20%; background-color: #2d8659;"></div></div>
+      </td>
+      <td>20%</td>
+    </tr>
+    <tr>
+      <td class="text-left"><strong>PROX:</strong> Proximidade com São Paulo ou estados vizinhos
+        <div class="weight-bar-container"><div class="weight-bar" style="width: 25%; background-color: #c9a961;"></div></div>
+      </td>
+      <td>25%</td>
+    </tr>
+    <tr>
+      <td class="text-left"><strong>FORM:</strong> Formação e produção científica em Fitotecnia, Fisiologia ou Melhoramento
+        <div class="weight-bar-container"><div class="weight-bar" style="width: 15%; background-color: #6c757d;"></div></div>
+      </td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td class="text-left"><strong>MULTI:</strong> Experiência multidisciplinar, iniciativa privada, internacional e TT
+        <div class="weight-bar-container"><div class="weight-bar" style="width: 15%; background-color: #17a2b8;"></div></div>
+      </td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td class="text-left"><strong>GRAD:</strong> Graduação concluída após 2015 (2016+ = 10 | 2015 = 5 | 2014- = 0)
+        <div class="weight-bar-container"><div class="weight-bar" style="width: 5%; background-color: #dc3545;"></div></div>
+      </td>
+      <td>5%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Como Interpretar Este Ranking</h2>
+<p>O semáforo executivo facilita a tomada de decisão indicando a prontidão do candidato para o desafio técnico:</p>
+<ul style="font-size: 13px;">
+  <li><span class="semaforo-vd-escuro">Verde Escuro (8,5 a 10)</span> - Excelência técnica e alta compatibilidade com a vaga.</li>
+  <li><span class="semaforo-vd">Verde (7,0 a 8,49)</span> - Forte aderência, recomendados para avanço na seleção.</li>
+  <li><span class="semaforo-am">Amarelo (5,5 a 6,99)</span> - Aderência moderada. Possuem base sólida, mas lacunas críticas (geralmente falta de experiência em citros ou distância de SP).</li>
+  <li><span class="semaforo-lr">Laranja (4,0 a 5,49)</span> - Aderência limítrofe. Demandariam curva acentuada de aprendizado.</li>
+  <li><span class="semaforo-vm">Vermelho (&lt; 4,0)</span> - Perfil não aderente ao escopo da posição.</li>
+</ul>
+
+<h2>5. Ranking Geral Completo (45 Candidatos)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th class="text-left">Candidato</th>
+      <th>CIT</th>
+      <th>PER</th>
+      <th>PROX</th>
+      <th>FORM</th>
+      <th>MULTI</th>
+      <th>GRAD</th>
+      <th>NF</th>
+      <th>Faixa</th>
+      <th class="text-left">Observação Executiva</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="badge-top3">1 🥇</span></td><td class="text-left">Camilla de Andrade Pacheco</td><td>10</td><td>8.5</td><td>10</td><td>9.5</td><td>10</td><td>0</td><td><span class="semaforo-vd-escuro">9.13</span></td><td>Alta</td><td class="text-left">Especialista citros + Citrosuco + SP</td></tr>
+    <tr><td><span class="badge-top3">2 🥈</span></td><td class="text-left">Emiliano Santarosa</td><td>9</td><td>10</td><td>8</td><td>10</td><td>9</td><td>0</td><td><span class="semaforo-vd-escuro">8.65</span></td><td>Alta</td><td class="text-left">Citros aplicado + Embrapa + TT</td></tr>
+    <tr><td><span class="badge-top3">3 🥉</span></td><td class="text-left">Pedro Maranha Peche</td><td>6.5</td><td>10</td><td>9</td><td>10</td><td>10</td><td>0</td><td><span class="semaforo-vd-escuro">8.55</span></td><td>Alta</td><td class="text-left">Professor UFLA + extensão forte</td></tr>
+    <tr><td><span class="badge-top10">4 ★</span></td><td class="text-left">Paula Almeida Nascimento</td><td>9</td><td>9.5</td><td>8</td><td>9</td><td>9.5</td><td>0</td><td><span class="semaforo-vd">8.48</span></td><td>Alta</td><td class="text-left">Doutora em citros + ampla TT</td></tr>
+    <tr><td><span class="badge-top10">5 ★</span></td><td class="text-left">Rafael Kupper Moretto</td><td>10</td><td>4</td><td>10</td><td>7</td><td>10</td><td>10</td><td><span class="semaforo-vd">8.05</span></td><td>Alta</td><td class="text-left">Citros IAC + privado + Cordeirópolis/SP</td></tr>
+    <tr><td><span class="badge-top10">6 ★</span></td><td class="text-left">João Paulo Marin Sebim</td><td>2</td><td>10</td><td>10</td><td>9</td><td>8.5</td><td>10</td><td><span class="semaforo-vd">8.03</span></td><td>Alta</td><td class="text-left">Doutorando ESALQ + jovem + SP</td></tr>
+    <tr><td><span class="badge-top10">7 ★</span></td><td class="text-left">Kevein Ruas de Oliveira</td><td>4</td><td>9</td><td>8</td><td>10</td><td>10</td><td>10</td><td><span class="semaforo-vd">7.90</span></td><td>Alta</td><td class="text-left">Cotutela UNESP/Hungria + biotec citros</td></tr>
+    <tr><td><span class="badge-top10">8 ★</span></td><td class="text-left">Samanta Siqueira de Campos</td><td>9</td><td>10</td><td>7</td><td>9</td><td>6</td><td>0</td><td><span class="semaforo-vd">7.80</span></td><td>Alta</td><td class="text-left">Melhoramento citros + Epagri SC</td></tr>
+    <tr><td><span class="badge-top10">9 ★</span></td><td class="text-left">Taís Altmann</td><td>9</td><td>9.5</td><td>4</td><td>10</td><td>10</td><td>0</td><td><span class="semaforo-vd">7.70</span></td><td>Alta</td><td class="text-left">Tecnoplanta + IVIA Espanha</td></tr>
+    <tr><td><span class="badge-top10">10 ★</span></td><td class="text-left">Luanna Fernandes Pereira</td><td>4</td><td>10</td><td>7</td><td>10</td><td>6</td><td>10</td><td><span class="semaforo-vd">7.45</span></td><td>Alta</td><td class="text-left">PhD UFV + jovem + maracujá/café</td></tr>
+    <tr><td>11</td><td class="text-left">Renan Araujo Sonego</td><td>0</td><td>10</td><td>9</td><td>8</td><td>5</td><td>10</td><td><span class="semaforo-vd">7.40</span></td><td>Alta</td><td class="text-left">Doutorando UNIOESTE + maracujá</td></tr>
+    <tr><td>12</td><td class="text-left">Renata Koyama</td><td>0</td><td>10</td><td>10</td><td>10</td><td>8</td><td>0</td><td><span class="semaforo-vd">7.20</span></td><td>Alta</td><td class="text-left">UC Davis + viticultura + IDR-PR</td></tr>
+    <tr><td>13</td><td class="text-left">Alexandre Maniçoba da R. F. Jardim</td><td>0</td><td>6</td><td>10</td><td>10</td><td>9</td><td>10</td><td><span class="semaforo-vd">7.00</span></td><td>Alta</td><td class="text-left">UNESP Rio Claro + China/Portugal</td></tr>
+    <tr><td>14</td><td class="text-left">Simônica Maria de Oliveira</td><td>0</td><td>8</td><td>10</td><td>10</td><td>6</td><td>5</td><td><span class="semaforo-am">6.85</span></td><td>Média</td><td class="text-left">CDA-SP Itapeva</td></tr>
+    <tr><td>15</td><td class="text-left">Cristhian Leonardo Fenili</td><td>0</td><td>10</td><td>7</td><td>10</td><td>6</td><td>10</td><td><span class="semaforo-am">6.65</span></td><td>Média</td><td class="text-left">PhD UDESC + maçã</td></tr>
+    <tr><td>16</td><td class="text-left">Rafael Santiago da Costa</td><td>8</td><td>10</td><td>0</td><td>10</td><td>7</td><td>10</td><td><span class="semaforo-am">6.65</span></td><td>Média</td><td class="text-left">Citros via efluentes + CAGECE/CE</td></tr>
+    <tr><td>17</td><td class="text-left">Lucas De Ross Marchioretto</td><td>0</td><td>10</td><td>5</td><td>10</td><td>10</td><td>5</td><td><span class="semaforo-am">6.50</span></td><td>Média</td><td class="text-left">Embrapa Uva e Vinho + IA</td></tr>
+    <tr><td>18</td><td class="text-left">Cleidson Alves da Silva</td><td>0</td><td>10</td><td>8</td><td>10</td><td>5</td><td>10</td><td><span class="semaforo-am">6.45</span></td><td>Média</td><td class="text-left">EPAMIG/MG + café</td></tr>
+    <tr><td>19</td><td class="text-left">Renato Lima Dantas</td><td>9</td><td>10</td><td>1</td><td>9.5</td><td>10</td><td>0</td><td><span class="semaforo-am">6.18</span></td><td>Média</td><td class="text-left">Tangerina Ponkan + Texas A&amp;M + PB</td></tr>
+    <tr><td>20</td><td class="text-left">Cristiane Andréa de Lima</td><td>3</td><td>10</td><td>5</td><td>10</td><td>8</td><td>0</td><td><span class="semaforo-am">6.05</span></td><td>Média</td><td class="text-left">Limão Tahiti + DF/privado</td></tr>
+    <tr><td>21</td><td class="text-left">Aline Pinto dos Santos</td><td>0</td><td>10</td><td>2</td><td>10</td><td>10</td><td>10</td><td><span class="semaforo-am">6.00</span></td><td>Média</td><td class="text-left">Bayer + Canadá</td></tr>
+    <tr><td>22</td><td class="text-left">Elias Ariel de Moura</td><td>5</td><td>10</td><td>0</td><td>10</td><td>8</td><td>5</td><td><span class="semaforo-am">5.95</span></td><td>Média</td><td class="text-left">UFERSA + University of Florida</td></tr>
+    <tr><td>23</td><td class="text-left">Graziela Goulart Tártari</td><td>0</td><td>9</td><td>5</td><td>9</td><td>7</td><td>10</td><td><span class="semaforo-am">5.95</span></td><td>Média</td><td class="text-left">EPAGRI/SC + maracujá</td></tr>
+    <tr><td>24</td><td class="text-left">Thiago Barbosa Batista</td><td>0</td><td>4</td><td>10</td><td>10</td><td>9</td><td>5</td><td><span class="semaforo-am">5.95</span></td><td>Média</td><td class="text-left">GDM Genética + Piracicaba</td></tr>
+    <tr><td>25</td><td class="text-left">Renato Pereira Lima</td><td>6</td><td>10</td><td>0</td><td>9.5</td><td>9</td><td>5</td><td><span class="semaforo-am">5.93</span></td><td>Média</td><td class="text-left">Tangerina Ponkan + Michigan State + PB</td></tr>
+    <tr><td>26</td><td class="text-left">Michel Aldrighi Gonçalves</td><td>4</td><td>10</td><td>1</td><td>10</td><td>9</td><td>0</td><td><span class="semaforo-am">5.90</span></td><td>Média</td><td class="text-left">Tangerina Montenegrina + Itália</td></tr>
+    <tr><td>27</td><td class="text-left">Lucas Vasconcelos Vieira</td><td>0</td><td>2</td><td>10</td><td>10</td><td>10</td><td>0</td><td><span class="semaforo-am">5.90</span></td><td>Média</td><td class="text-left">WRI Brasil + USP/Arkansas</td></tr>
+    <tr><td>28</td><td class="text-left">Lorena Pierina Marcelino Cordeiro</td><td>0</td><td>5</td><td>10</td><td>8</td><td>6</td><td>10</td><td><span class="semaforo-am">5.90</span></td><td>Média</td><td class="text-left">ESALQ/USP + paisagismo</td></tr>
+    <tr><td>29</td><td class="text-left">Francisco Antonello Marodin</td><td>0</td><td>10</td><td>5</td><td>9</td><td>10</td><td>0</td><td><span class="semaforo-am">5.85</span></td><td>Média</td><td class="text-left">UFRGS + Itália + kiwi</td></tr>
+    <tr><td>30</td><td class="text-left">Fabrício Carlotto Ribeiro</td><td>0</td><td>10</td><td>3</td><td>10</td><td>10</td><td>0</td><td><span class="semaforo-am">5.75</span></td><td>Média</td><td class="text-left">Olivicultura RS + Itália</td></tr>
+    <tr><td>31</td><td class="text-left">Márcio Adriano Santos</td><td>0</td><td>10</td><td>5</td><td>10</td><td>6</td><td>0</td><td><span class="semaforo-am">5.65</span></td><td>Média</td><td class="text-left">Bananeira + IFNMG/MG</td></tr>
+    <tr><td>32</td><td class="text-left">Thamyres Yara Lima Evangelista</td><td>2</td><td>10</td><td>1</td><td>9</td><td>8</td><td>10</td><td><span class="semaforo-am">5.65</span></td><td>Média</td><td class="text-left">Videira + Namíbia + PI</td></tr>
+    <tr><td>33</td><td class="text-left">João Claudio Vilvert</td><td>0</td><td>10</td><td>2</td><td>10</td><td>7</td><td>10</td><td><span class="semaforo-am">5.55</span></td><td>Média</td><td class="text-left">Embrapa Semiárido + IA</td></tr>
+    <tr><td>34</td><td class="text-left">Juracy Barroso Neto</td><td>0</td><td>8</td><td>4</td><td>10</td><td>9</td><td>10</td><td><span class="semaforo-am">5.45</span></td><td>Média</td><td class="text-left">Viticultura GO + Portugal</td></tr>
+    <tr><td>35</td><td class="text-left">Manoel Afonso Assunção Serra</td><td>0</td><td>0</td><td>10</td><td>7</td><td>9</td><td>10</td><td><span class="semaforo-am">5.40</span></td><td>Média</td><td class="text-left">ESALQ/USP + jovem</td></tr>
+    <tr><td>36</td><td class="text-left">Gabriel Soares Miranda</td><td>3</td><td>10</td><td>2</td><td>10</td><td>7</td><td>5</td><td><span class="semaforo-am">5.40</span></td><td>Média</td><td class="text-left">Curso citricultura IAC + Oregon</td></tr>
+    <tr><td>37</td><td class="text-left">Jandeilson Pereira dos Santos</td><td>0</td><td>7</td><td>4</td><td>10</td><td>6</td><td>10</td><td><span class="semaforo-am">5.40</span></td><td>Média</td><td class="text-left">PhD UFLA + mamão</td></tr>
+    <tr><td>38</td><td class="text-left">Bárbara Soares Aires França</td><td>0</td><td>10</td><td>5</td><td>9</td><td>3</td><td>10</td><td><span class="semaforo-lr">5.30</span></td><td>Média</td><td class="text-left">Doutoranda UnB + mangaba</td></tr>
+    <tr><td>39</td><td class="text-left">Thiago Campos de Oliveira</td><td>0</td><td>9</td><td>4</td><td>8</td><td>8</td><td>10</td><td><span class="semaforo-lr">5.30</span></td><td>Média</td><td class="text-left">UnB + Florida + maracujá</td></tr>
+    <tr><td>40</td><td class="text-left">Larissa Fatarelli Bento de Araújo</td><td>0</td><td>9</td><td>4</td><td>10</td><td>6</td><td>0</td><td><span class="semaforo-lr">5.20</span></td><td>Média</td><td class="text-left">UFGD + cafeeiro</td></tr>
+    <tr><td>41</td><td class="text-left">Leonardo Balena</td><td>0</td><td>3</td><td>6</td><td>10</td><td>8</td><td>10</td><td><span class="semaforo-lr">5.20</span></td><td>Média</td><td class="text-left">ESALQ/USP + EPAGRI + Irlanda</td></tr>
+    <tr><td>42</td><td class="text-left">Jamile da Silva Oliveira</td><td>1</td><td>10</td><td>2</td><td>10</td><td>10</td><td>0</td><td><span class="semaforo-lr">5.20</span></td><td>Média</td><td class="text-left">Agrocinco/Embrapa + maracujá</td></tr>
+    <tr><td>43</td><td class="text-left">Alan da Cunha Honorato</td><td>0</td><td>8</td><td>7</td><td>9.5</td><td>4</td><td>0</td><td><span class="semaforo-lr">5.18</span></td><td>Média</td><td class="text-left">UFLA + acerola/manga</td></tr>
+    <tr><td>44</td><td class="text-left">Tiago da Silveira Camelatto</td><td>2</td><td>9.5</td><td>2</td><td>8</td><td>7</td><td>0</td><td><span class="semaforo-lr">5.05</span></td><td>Média</td><td class="text-left">Viveiro mudas RS</td></tr>
+    <tr><td>45</td><td class="text-left">Márcio Blanco das Neves</td><td>0</td><td>2</td><td>10</td><td>8</td><td>6</td><td>0</td><td><span class="semaforo-lr">5.00</span></td><td>Média</td><td class="text-left">ESALQ/USP + IFC SC</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Análise Executiva por Faixa de Aderência</h2>
+<p><strong>Aderência Alta (NF ≥ 7,0):</strong> Compreende 13 candidatos altamente qualificados. Destes, os Top 5 possuem a rara combinação de sólida formação fisiológica com experiência aplicada à citricultura e atuação no eixo de desenvolvimento (São Paulo, Sul de Minas, Paraná). É neste grupo que a empresa encontrará as respostas mais rápidas em P&amp;D.</p>
+<p><strong>Aderência Média (NF 4,0 a 6,99):</strong> Concentra 32 profissionais (maioria do lote). Possuem excelente formação (a grande maioria é doutor em fitotecnia ou produção vegetal) e profunda especialização em fruticultura tropical (maracujá, manga, banana) ou temperada (maçã, videira). Sua pontuação cai devido ao distanciamento geográfico do cinturão citrícola ou à total falta de vivência com as dinâmicas agronômicas dos citros.</p>
+<p><strong>Aderência Baixa (NF &lt; 4,0):</strong> Nenhum candidato deste lote figurou na faixa vermelha com as notas calibradas, indicando que a amostra geral tem um nível acadêmico de excelência.</p>
+
+<h2>7. Shortlist Recomendada</h2>
+<p>Para otimização do processo seletivo, sugere-se concentrar as entrevistas técnicas nos seguintes nomes:</p>
+<div style="padding-left: 20px; border-left: 3px solid #c9a961; margin-bottom: 20px;">
+  <h4 style="margin-top: 0;">🎯 Shortlist Principal (Foco Imediato)</h4>
+  <ol>
+    <li><strong>Camilla de Andrade Pacheco</strong></li>
+    <li><strong>Emiliano Santarosa</strong></li>
+    <li><strong>Pedro Maranha Peche</strong></li>
+    <li><strong>Paula Almeida Nascimento</strong></li>
+    <li><strong>Rafael Kupper Moretto</strong></li>
+  </ol>
+</div>
+<div style="padding-left: 20px; border-left: 3px solid #17a2b8;">
+  <h4 style="margin-top: 0;">🔍 Shortlist Ampliado (Potencial e Juventude)</h4>
+  <ol start="6">
+    <li><strong>João Paulo Marin Sebim</strong></li>
+    <li><strong>Kevein Ruas de Oliveira</strong></li>
+    <li><strong>Samanta Siqueira de Campos</strong></li>
+    <li><strong>Taís Altmann</strong></li>
+    <li><strong>Luanna Fernandes Pereira</strong></li>
+  </ol>
+</div>
+
+<h2>8. Perfis Individuais Detalhados (Top 10)</h2>
+
+<div class="profile-box">
+  <h4>1. Camilla de Andrade Pacheco</h4>
+  <p>Pesquisadora de melhoramento na Citrosuco. PhD pelo IAC com doutorado sanduíche no CIRAD/INRA (França) e pós-doutorado no Fundecitrus. Atuação direta em projetos de HLB, melhoramento genético, qualidade de tangerinas, alternária e manejo de coberturas vegetais.</p>
+  <p><strong>Forças:</strong> Especialista de mercado em citros, ampla experiência no setor privado, localização estratégica (SP) e vivência internacional de alto nível.<br>
+  <strong>Fragilidades:</strong> Graduação anterior a 2015 (2008), o que indica um perfil mais sênior.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 9,13)<br>
+  <a href="https://www.genspark.ai/api/files/s/oWhai56e">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>2. Emiliano Santarosa</h4>
+  <p>Supervisor na Embrapa Florestas (PR). PhD em Fitotecnia/Fisiologia pela UFRGS. Sua dissertação de mestrado abordou laranja Valência, e possui publicações em poda, adubação orgânica e cancro cítrico. Larga experiência com viticultura e sistemas agroflorestais (ILPF).</p>
+  <p><strong>Forças:</strong> Experiência aplicada em citros, vinculação com Embrapa e forte histórico em transferência de tecnologia.<br>
+  <strong>Fragilidades:</strong> Perfil de maior senioridade (graduação em 2006) e direcionado atualmente a sistemas florestais.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 8,65)<br>
+  <a href="https://www.genspark.ai/api/files/s/NNJY6hTW">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>3. Pedro Maranha Peche</h4>
+  <p>Professor de Fruticultura na UFLA. PhD com período na Espanha. Pesquisador focado em mudas cítricas via hidroponia, porta-enxertos de limão Cravo, oliveiras, videiras e abacate.</p>
+  <p><strong>Forças:</strong> Notável atuação em extensão tecnológica, parceria provada com iniciativa privada, trânsito acadêmico-produtivo excelente.<br>
+  <strong>Fragilidades:</strong> Formação não tão recente (graduado em 2010).<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 8,55)<br>
+  <a href="https://www.genspark.ai/api/files/s/eHG1UKxS">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>4. Paula Almeida Nascimento</h4>
+  <p>PhD em Fitotecnia pela UFLA. Especialista em compatibilidade de mudas cítricas, valendo-se de técnicas como citometria de fluxo. Doutorado focado em pitaia. Sediada em Minas Gerais.</p>
+  <p><strong>Forças:</strong> Integração de técnicas de laboratório ao campo para citros e diversas outras frutíferas, além de ampla contribuição em revistas de transferência de tecnologia.<br>
+  <strong>Fragilidades:</strong> Graduação em 2008.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 8,48)<br>
+  <a href="https://www.genspark.ai/api/files/s/2MnMK5t0">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>5. Rafael Kupper Moretto</h4>
+  <p>Mestre pela UFSCar/IAC Sylvio Moreira (dissertação em porta-enxertos citrandarins). Experiência em consultoria privada (Spark, Bluebell) e atuações internacionais em centros de referência agrícola (EUA e Holanda). Base em Cordeirópolis/SP.</p>
+  <p><strong>Forças:</strong> Formação imersa no maior polo citrícola (IAC/SP), conhecimento do mercado privado, jovem (graduação recente).<br>
+  <strong>Fragilidades:</strong> Titulação máxima atual é Mestrado, o que pesa menos que doutores frente à produção científica.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 8,05)<br>
+  <a href="https://www.genspark.ai/api/files/s/OG5ZwURj">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>6. João Paulo Marin Sebim</h4>
+  <p>Doutorando em Fitotecnia pela ESALQ/USP. Sólido background em culturas como café, banana e açaí. Localizado em Piracicaba/SP.</p>
+  <p><strong>Forças:</strong> Excelente combinação de juventude, formação em instituição de topo (ESALQ) e residência estratégica em SP.<br>
+  <strong>Fragilidades:</strong> Experiência com citros é apenas indireta.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 8,03)<br>
+  <a href="https://www.genspark.ai/api/files/s/QC30BJm2">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>7. Kevein Ruas de Oliveira</h4>
+  <p>Doutorando em regime de cotutela (UNESP/Hungria). Passagem pela Austrália. Possui Iniciação Científica em biotecnologia de citros e experiência na gestão de 34 hectares de cacau na Bahia.</p>
+  <p><strong>Forças:</strong> Jovem pesquisador fortemente internacionalizado, estudando na UNESP e com viés de biotecnologia e vivência de fazenda.<br>
+  <strong>Fragilidades:</strong> Experiência com citros restrita ao período de IC.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 7,90)<br>
+  <a href="https://www.genspark.ai/api/files/s/AmjiBmGQ">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>8. Samanta Siqueira de Campos</h4>
+  <p>PhD em Fitotecnia (Melhoramento e Biotecnologia Vegetal) pela UFRGS. Histórico claro em programas de melhoramento genético de citros e testes com porta-enxertos. Atualmente pesquisadora bolsista da Epagri/Urussanga (SC).</p>
+  <p><strong>Forças:</strong> Alta capacidade em métodos de melhoramento genético direcionado a citros.<br>
+  <strong>Fragilidades:</strong> Distanciamento do hub SP e graduação em 2011.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 7,80)<br>
+  <a href="https://www.genspark.ai/api/files/s/m400w4DF">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>9. Taís Altmann</h4>
+  <p>Coordenadora de pesquisa na Tecnoplanta. PhD em Fitotecnia pela UFRGS com doutorado sanduíche no IVIA (centro de referência em citros na Espanha). Tese sobre propagação de porta-enxertos cítricos.</p>
+  <p><strong>Forças:</strong> Pesquisa corporativa no setor privado, internacionalização de alto impacto em citros.<br>
+  <strong>Fragilidades:</strong> Base territorial estabelecida no RS, dificultando a premissa de localização.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 7,70)<br>
+  <a href="https://www.genspark.ai/api/files/s/4yVoDkph">Ver Lattes</a></p>
+</div>
+
+<div class="profile-box">
+  <h4>10. Luanna Fernandes Pereira</h4>
+  <p>PhD recém-concluído (2025) em Fitotecnia pela UFV. Experiência predominante em fisiologia de maracujá, café e manga. Seu contato com citros ocorre via docência.</p>
+  <p><strong>Forças:</strong> Perfil extremamente jovem, atualizado e com altíssima produtividade acadêmica em fisiologia de perenes.<br>
+  <strong>Fragilidades:</strong> Nenhuma aplicação prática ou vivência direta em pomares de citros.<br>
+  <strong>Faixa de Aderência:</strong> ALTA (NF 7,45)<br>
+  <a href="https://www.genspark.ai/api/files/s/Tk4HYYkS">Ver Lattes</a></p>
+</div>
+
+<h3>Perfis Adicionais (11º ao 45º)</h3>
+<ul class="compact-list">
+  <li><strong>11. Renan Araujo Sonego (NF 7.40):</strong> Doutorando UNIOESTE, forte em maracujá. Jovem, mas sem citros. <a href="https://www.genspark.ai/api/files/s/i4L7asby">Fonte</a></li>
+  <li><strong>12. Renata Koyama (NF 7.20):</strong> Especialista em viticultura no IDR-PR, Doutorado sanduíche na UC Davis. Sólida, porém sem citros. <a href="https://www.genspark.ai/api/files/s/MuuOxwp9">Fonte</a></li>
+  <li><strong>13. Alexandre Maniçoba da R. F. Jardim (NF 7.00):</strong> Pesquisador UNESP, vivências na China/Portugal. Ecofisiologia. <a href="https://www.genspark.ai/api/files/s/VGyWHApq">Fonte</a></li>
+  <li><strong>14. Simônica Maria de Oliveira (NF 6.85):</strong> Atua na CDA-SP. Conhecimento em café/banana e territorialidade SP. <a href="https://www.genspark.ai/api/files/s/PfmFV4hE">Fonte</a></li>
+  <li><strong>15. Cristhian Leonardo Fenili (NF 6.65):</strong> PhD UDESC, produtivo em clima temperado (maçã). Sem interface com citros. <a href="https://www.genspark.ai/api/files/s/DMrmao44">Fonte</a></li>
+  <li><strong>16. Rafael Santiago da Costa (NF 6.65):</strong> CE. Cultivo de citros integrando efluentes pela CAGECE. <a href="https://www.genspark.ai/api/files/s/tDVZxREd">Fonte</a></li>
+  <li><strong>17. Lucas De Ross Marchioretto (NF 6.50):</strong> Inovação: IA e visão computacional na Embrapa Uva/Vinho. <a href="https://www.genspark.ai/api/files/s/8tIE3TLL">Fonte</a></li>
+  <li><strong>18. Cleidson Alves da Silva (NF 6.45):</strong> EPAMIG, foco em fisiologia e genética de cafeeiros. <a href="https://www.genspark.ai/api/files/s/jnz5kjrl">Fonte</a></li>
+  <li><strong>19. Renato Lima Dantas (NF 6.18):</strong> PB. Doutorado sanduíche Texas A&amp;M; focado em revitalização da tangerina Ponkan. <a href="https://www.genspark.ai/api/files/s/tLC58gE6">Fonte</a></li>
+  <li><strong>20. Cristiane Andréa de Lima (NF 6.05):</strong> Consultora no DF, trabalha com limão Tahiti e pitaya. <a href="https://www.genspark.ai/api/files/s/QnP3T3af">Fonte</a></li>
+  <li><strong>21. Aline Pinto dos Santos (NF 6.00):</strong> Pesquisadora Bayer. Fitotecnia forte em florestais/passiflora. <a href="https://www.genspark.ai/api/files/s/6IzSNam5">Fonte</a></li>
+  <li><strong>22. Elias Ariel de Moura (NF 5.95):</strong> UFERSA/UF Florida. Bioeconomia de frutíferas e adaptação pontual de citros. <a href="https://www.genspark.ai/api/files/s/eprlTWo5">Fonte</a></li>
+  <li><strong>23. Graziela Goulart Tártari (NF 5.95):</strong> EPAGRI, alta qualificação em maracujazeiro, sul do Brasil. <a href="https://www.genspark.ai/api/files/s/pKK3Aq1C">Fonte</a></li>
+  <li><strong>24. Thiago Barbosa Batista (NF 5.95):</strong> GDM Genética, Piracicaba. Viés para IA em sementes de commodities. <a href="https://www.genspark.ai/api/files/s/W96fzcQp">Fonte</a></li>
+  <li><strong>25. Renato Pereira Lima (NF 5.93):</strong> PB, intercâmbio Michigan State, 8 patentes, estudo de Ponkan. <a href="https://www.genspark.ai/api/files/s/4Lcf5RB1">Fonte</a></li>
+  <li><strong>26. Michel Aldrighi Gonçalves (NF 5.90):</strong> UFPEL/Itália, trabalhos com tangerina Montenegrina. <a href="https://www.genspark.ai/api/files/s/oZOnnISa">Fonte</a></li>
+  <li><strong>27. Lucas Vasconcelos Vieira (NF 5.90):</strong> Data science, WRI Brasil, USP/Arkansas. Analítico, sem pomar. <a href="https://www.genspark.ai/api/files/s/UaCNrGcj">Fonte</a></li>
+  <li><strong>28. Lorena Pierina Marcelino Cordeiro (NF 5.90):</strong> ESALQ. Foco urbano, paisagismo, plantas ornamentais. <a href="https://www.genspark.ai/api/files/s/qTM7nsXZ">Fonte</a></li>
+  <li><strong>29. Francisco Antonello Marodin (NF 5.85):</strong> SEMA-RS. Especialista em kiwi/videira. <a href="https://www.genspark.ai/api/files/s/B1ZUeR4L">Fonte</a></li>
+  <li><strong>30. Fabrício Carlotto Ribeiro (NF 5.75):</strong> Consultor privado sênior em olivicultura no RS. <a href="https://www.genspark.ai/api/files/s/6RQGkdU3">Fonte</a></li>
+  <li><strong>31. Márcio Adriano Santos (NF 5.65):</strong> IFNMG, fisiologia de bananeira e outras. <a href="https://www.genspark.ai/api/files/s/Bl6Ezy1t">Fonte</a></li>
+  <li><strong>32. Thamyres Yara Lima Evangelista (NF 5.65):</strong> Videira, trabalhos na Namíbia. Base Piauí. <a href="https://www.genspark.ai/api/files/s/oB8EVdS5">Fonte</a></li>
+  <li><strong>33. João Claudio Vilvert (NF 5.55):</strong> Embrapa Semiárido. Estatística e IA pós-colheita em manga. <a href="https://www.genspark.ai/api/files/s/t28XwExW">Fonte</a></li>
+  <li><strong>34. Juracy Barroso Neto (NF 5.45):</strong> GO. Viticultura, arroz, passagem por Portugal. <a href="https://www.genspark.ai/api/files/s/wJldmU7X">Fonte</a></li>
+  <li><strong>35. Manoel Afonso Assunção Serra (NF 5.40):</strong> ESALQ, jovem, atua em grãos (soja/milho). <a href="https://www.genspark.ai/api/files/s/f9Vqjmax">Fonte</a></li>
+  <li><strong>36. Gabriel Soares Miranda (NF 5.40):</strong> Extensão em Oregon, curso básico de citros, foco maracujá/mirtilo. <a href="https://www.genspark.ai/api/files/s/ZHnLP2JX">Fonte</a></li>
+  <li><strong>37. Jandeilson Pereira dos Santos (NF 5.40):</strong> PhD UFLA voltado para fruticultura nordestina (mamão). <a href="https://www.genspark.ai/api/files/s/kB5TNLJr">Fonte</a></li>
+  <li><strong>38. Bárbara Soares Aires França (NF 5.30):</strong> DF, UnB. Doutoranda focada no cerrado e mangaba. <a href="https://www.genspark.ai/api/files/s/Bl5ddQu1">Fonte</a></li>
+  <li><strong>39. Thiago Campos de Oliveira (NF 5.30):</strong> UnB, intercâmbio Flórida, especialista em maracujá. <a href="https://www.genspark.ai/api/files/s/Rvj3P3Zy">Fonte</a></li>
+  <li><strong>40. Larissa Fatarelli Bento de Araújo (NF 5.20):</strong> RO/MT. Cafeeiro e botânica de nativas. <a href="https://www.genspark.ai/api/files/s/yd6p0Uxi">Fonte</a></li>
+  <li><strong>41. Leonardo Balena (NF 5.20):</strong> EPAGRI, tubérculos e grãos. <a href="https://www.genspark.ai/api/files/s/sF3R7BMW">Fonte</a></li>
+  <li><strong>42. Jamile da Silva Oliveira (NF 5.20):</strong> Agrocinco, maracujá, base baiana. <a href="https://www.genspark.ai/api/files/s/ohVBzckG">Fonte</a></li>
+  <li><strong>43. Alan da Cunha Honorato (NF 5.18):</strong> UFLA, acerola e manga em MG. <a href="https://www.genspark.ai/api/files/s/mhNTeol8">Fonte</a></li>
+  <li><strong>44. Tiago da Silveira Camelatto (NF 5.05):</strong> RS. Técnico responsável em viveiros, foco em pêssego e nativas. <a href="https://www.genspark.ai/api/files/s/l3WKkxSA">Fonte</a></li>
+  <li><strong>45. Márcio Blanco das Neves (NF 5.00):</strong> ESALQ. Defesa agropecuária e tecnologia de sementes gerais. <a href="https://www.genspark.ai/api/files/s/mZ5Cgkwe">Fonte</a></li>
+</ul>
+
+<h2>9. Riscos Metodológicos e Limites</h2>
+<p>O presente ranqueamento baseia-se unicamente nas informações autodeclaradas pelos candidatos na Plataforma Lattes do CNPq, e portanto, sujeitas à atualização e precisão do autor. O modelo penaliza fortemente pesquisadores de outras regiões (ausência em SP) e profissionais sêniores (graduados antes de 2015), refletindo de forma rígida as exigências do perfil-alvo estabelecido.</p>
+
+<h2>10. Próximos Passos</h2>
+<p>Recomenda-se iniciar a fase de entrevistas abordando a <strong>Shortlist Principal</strong> para avaliar o interesse corporativo, a mobilidade geográfica e a adequação cultural. Em paralelo, a <strong>Shortlist Ampliada</strong> deve ser acionada como <em>pipeline</em> secundário, especialmente caso a empresa queira moldar um pesquisador talentoso de culturas correlatas para os desafios da citricultura.</p>
+
+<div style="margin-top: 40px; padding-top: 10px; border-top: 1px solid #dddddd; font-size: 11px; text-align: center; color: #999999;">
+  Gerado automaticamente para suporte à decisão gerencial | Uso interno restrito.
+</div>
+
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+</div>
+  </main>
+
+  <script>
+    function switchTab(key) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('tab-content-' + key);
+      panel.style.display = 'block';
+      panel.style.animation = 'none';
+      panel.offsetHeight; // reflow
+      panel.style.animation = '';
+      document.getElementById('btn-' + key).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
